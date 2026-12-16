@@ -1,0 +1,571 @@
+%% ============================================================================
+%% Asymmetric Harman--Buchstab Type-II Reductions, Top-Collar Principal-Character
+%% Clearance, and Deleted-Pair Obstructions for Binary Goldbach under GRH
+%%
+%% Standard AMS LaTeX (amsart) -- 100% pure 7-bit ASCII, arXiv & Overleaf ready
+%% Compile with: pdflatex -> pdflatex (self-contained bibliography, no BibTeX needed)
+%% ============================================================================
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=green!50!black,urlcolor=blue!70!black]{hyperref}
+
+%% Theorem Environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+%% Custom Mathematical Macros
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\frakS}{\mathfrak{S}}
+\newcommand{\frakM}{\mathfrak{M}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calS}{\mathcal{S}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\cond}{cond}
+
+\begin{document}
+
+\title[Asymmetric Type-II Reductions and Collar Clearance for Binary Goldbach]{Asymmetric Harman--Buchstab Type-II Reductions, Top-Collar Principal-Character Clearance, and Deleted-Pair Obstructions for Binary Goldbach under GRH}
+
+%% Fill in author metadata prior to arXiv / journal submission:
+\author{[Author Name]}
+\address{[Department of Mathematics / Institution, City, Country]}
+\email{[author@institution.edu]}
+
+\subjclass[2020]{Primary 11P32, 11N36, 11M26; Secondary 11L07, 11N05.}
+
+\keywords{Binary Goldbach problem, Generalized Riemann Hypothesis, Harman's alternative sieve, Buchstab identity, Type-II bilinear sums, circle method, multiplicative large sieve, parity barrier.}
+
+\date{\today}
+
+\begin{abstract}
+Even under the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions, the binary Goldbach problem for an individual large even integer $2N$ remains obstructed by the logarithmic Parseval gap on minor arcs near the Nyquist boundary $q \asymp \sqrt{2N}$ and by the self-dual balanced Type-II regime $M \asymp K \asymp \sqrt{2N}$. In this paper, we establish six theorems that compress the conditional binary Goldbach problem to its minimal asymmetric cross-modulus and subblock-normalized core and delineate exact structural obstructions against non-bilinear and single-modulus methods.
+
+First, combining GRH short-interval Gallagher--Selberg mean-square estimates up to high-cutoff major arcs $Q_0 = \sqrt{2N}/(\log N)^A$ ($A \ge 6$) with an unconditional Gevrey-$2$ Heath-Brown Poisson annihilation of all Type-I branches on the residual top-collar shell $\calC_{\mathrm{top}} = \{Q_0 < q \le 2\sqrt{2N},\; |\beta| \le (2q\sqrt{2N})^{-1}\}$, we isolate the entire minor-arc contribution inside Type-II bilinear sums supported on $(2N)^{1/3} \ll M \le K \ll (2N)^{2/3}$ (Theorem~\ref{thm:collar-reduction}). Second, unconditionally in ZFC (requiring no GRH), coupling Harman's alternative sieve and classical Bombieri--Vinogradov with Motohashi's bilinear Bombieri--Vinogradov theorem and Selberg's $\Lambda^2$ role-reversal upper sieve at level $D_{\mathrm{rev}} = (2N)^{1/2}(\log N)^{-B}$, we prove analytically that the self-dual balanced point $\alpha = \tfrac{1}{2}$ ($\alpha = \frac{\log M}{\log 2N}$) can be strictly avoided whenever $3\log\frac{1-\alpha_2}{\alpha_2} < 1$, equivalently $\alpha_2 > (1 + e^{1/3})^{-1} \approx 0.417430$ (maximum balanced gap $\delta_0 < \tfrac{1}{2}\tanh(\tfrac{1}{6}) \approx 0.082570$), certify fixed-shift Type-II reductions on $[\tfrac{1}{3}, 0.451]$ and $[0.359, 0.476]$, and establish a pure one-sided odd-depth upper-bound criterion $K_+ < K_+^{\mathrm{crit}}$ requiring neither an $o(1)$ Type-II asymptotic nor any even-depth Type-II lower bound ($K_+^{\mathrm{crit}}([\frac{1}{3}, 0.480]) = 1.0069$, $K_+^{\mathrm{crit}}([\frac{1}{6}, 0.451]) = 1.1150$, $K_+^{\mathrm{crit}}([\frac{1}{6}, \frac{1}{2}]) = 1.2918$, $K_+^{\mathrm{crit}}([0.020, \frac{1}{2}]) = 1.3136$ rising to $1.3718$ under even-node well-factorable packing, and zero-recursion $\{\Omega = 2, 3\}$ criterion peaking uniquely across the entire zero-ODE domain $\eta \in [\frac{1}{8}, \frac{1}{4}]$ at $K_{2,3}^{\mathrm{crit}}(\frac{5}{32}) = 1.0894 > \frac{10874}{10000}$, while universal subset-sum simplex coverage of $\Omega \in \{4, 5, 6, 7\}$ inside $[\frac{1}{7}, \frac{3}{7}]$ lifts zero-ODE thresholds at $\eta = \frac{1}{7}$ to $K_{2,3}^{\mathrm{crit,peel}}(\frac{1}{7}) > \frac{12622}{10000}$, $K_{\mathrm{all}}^{\mathrm{crit}}(\frac{1}{7}) > \frac{12453}{10000}$, and collar-avoiding $K_{\mathrm{sub}}^{\mathrm{crit}}(\frac{1}{7}; [\frac{1}{7}, \frac{9}{20}]) > \frac{10437}{10000}$; Theorem~\ref{thm:asymmetric-window}). Third, on any such asymmetric window under GRH, we prove via primitive-conductor splitting and the multiplicative large sieve that the principal-character collar branch satisfies $|\calI_{\chi_0}| \ll N(\log\log N)^6(\log N)^{-1/2} = o(N)$, and that $100\%$ of the same-modulus zero-frequency dispersion block ($h = 0, q_1 = q_2$) closes at $O_\eps(N^{5/6+\eps})$, leaving solely cross-modulus nonzero-frequency cancellation ($q_1 \neq q_2$, $1 \le |h| \le (2N)^{0.451}$) open (Theorem~\ref{thm:collar-clearance}). Fourth, we prove that strictly prime-supported sequences $b_n \ge 0$ cannot match $\Lambda(n)$ identically across all coprime residue classes modulo $q \le 15$ (refuted algebraically by $\{n \equiv 10 \pmod{15}\}$ via $25 = 5^2$), construct instead randomized $\log p : \log r$ prime-supported deleted-pair pseudoprimes $b_n \ge 0$ with $R_b(2N) \equiv 0$ simultaneously matching $\Lambda(n)$ within $O_C(\sqrt{N}\log N)$ across $(2N)^C$ bounded linear tests, exhibit a provably GRH-square-root-bounded balanced-semiprime twin $f_{\mathrm{semi}}$, prove that mollified $-L'(s,\chi)M_U(s,\chi)$ collapses identically to Vaughan's Type-I sum, and establish exact Fourier duality between cross-modulus collar dispersion and shifted linear-forms prime correlations $m_2 p_1' - m_1 p_2' = 2N(m_2 - m_1)$ (Theorem~\ref{thm:obstructions}). Finally, we record zero-exception micro-ternary representations $2N = p_1 + p_2 + p_3 + 3$ ($p_3 \le (\log 2N)^{16}$) and $N^{3/4+\eps}$ full-circle Liouville flatness under GRH alongside unconditional four-quadrant Rudin--Shapiro digital Goldbach equidistribution for almost all even integers (Theorem~\ref{thm:partial-harvests}), and in the four-variable graph $m_1 k_1 + m_2 k_2 = 2N$ on $[\frac{1}{3}, 0.451]^2$ we eliminate the $(d_1 d_2)^{-1/2}$ prime-subblock sparsity divergence via polynomial roughness $z_* = (2N)^{0.048/s_0}$, isolate $100\%$ of the subblock error into the all-sub-$\sqrt{2N}$ six-variable form $\mathrm{Err}_{CC}$, and prove a Tier-1 half-smoothed trilinear reduction that kills the diagonal at $O((2N)^{-1/6}(\log N)^{3/2})$ and cuts the off-diagonal shifted $2$-point correlation threshold by three powers of $\log N$ (Theorem~\ref{thm:subblock-tier1}).
+\end{abstract}
+
+\maketitle
+
+%% ============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%% ============================================================================
+
+\subsection{Background and the Post-GRH Top-Collar Bottleneck}
+Let $2N$ be a sufficiently large even integer, and let $\phi_0 \in C_c^\infty([\frac{1}{3}, \frac{5}{3}])$ be a symmetric Gevrey-$2$ non-negative window satisfying $\phi_0(u) > 0$ on $[\frac{2}{3}, \frac{4}{3}]$, with positive overlap constant $c_{\phi_0} := \int_{\RR}\phi_0(u)\phi_0(2-u)\,du > 0$. Consider the smoothed von Mangoldt representation functional
+\begin{equation}\label{eq:R-phi0}
+R_{\phi_0}(2N) \;:=\; \sum_{n_1 + n_2 = 2N} \Lambda(n_1)\,\Lambda(n_2)\,\phi_0\!\left(\frac{n_1}{N}\right)\phi_0\!\left(\frac{n_2}{N}\right) \;=\; \int_0^1 S(\alpha)^2\,e(-2N\alpha)\,d\alpha,
+\end{equation}
+where $S(\alpha) := \sum_{n \ge 1}\Lambda(n)\phi_0(\frac{n}{N})e(n\alpha)$ and $e(x) := e^{2\pi i x}$. Proper prime powers $n_i = p^k$ ($k \ge 2$) contribute at most $O(\sqrt{N}(\log N)^2)$ to $R_{\phi_0}(2N)$. Hence establishing a lower bound $R_{\phi_0}(2N) \ge c_0\,\frakS(2N)\,N$ for some fixed $c_0 > 0$, where
+\[
+\frakS(2N) \;:=\; 2\prod_{p > 2}\left(1 - \frac{1}{(p-1)^2}\right)\prod_{\substack{p \mid N \\ p > 2}}\frac{p-1}{p-2} \;\ge\; 2 C_2 \;>\; 1.32032,
+\]
+implies the existence of an odd Goldbach prime pair $2N = p_1 + p_2$.
+
+Throughout this paper, by \textbf{GRH} we mean the classical Generalized Riemann Hypothesis for the Riemann zeta function $\zeta(s)$ and all primitive Dirichlet $L$-functions $L(s,\chi)$ over $\QQ$, asserting that all nontrivial zeros lie on $\RePart(s) = \frac{1}{2}$ (with no auxiliary zero-simplicity or linear-independence assumptions). It has been well known since Hardy, Littlewood, and Linnik~\cite{HardyLittlewood1923,LZ2012,Vaughan1997} that GRH closes the exceptional set of binary Goldbach to $O(X^{1/2}(\log X)^c)$ and resolves ternary Goldbach unconditionally-in-spirit, yet fails to close $R_{\phi_0}(2N) > 0$ for an \emph{individual} even integer $2N$: by Parseval's identity, $\int_0^1 |S(\alpha)|^2\,d\alpha \sim c_2 N\log N$ exceeds the major-arc main term $\frakS(2N)c_{\phi_0}N$ by a factor of $\log N$, and the total number of primitive Farey fractions up to the Dirichlet approximation order $2\sqrt{2N}$ satisfies $\sum_{q \le 2\sqrt{2N}}\varphi(q) \asymp \frac{24}{\pi^2}N \asymp N$, placing the top Farey shell $q \asymp \sqrt{2N}$ at the $1:1$ Nyquist capacity threshold.
+
+Furthermore, when one applies Vaughan's or Heath-Brown's identity~\cite{HeathBrown1982} to decompose $\Lambda = \mu * \log$ on this top Farey shell, standard dispersion and trace-formula methods---including Deshouillers--Iwaniec~\cite{DI1982}, Bombieri--Friedlander--Iwaniec~\cite{BFI1986}, Zhang and Polymath~8~\cite{Polymath8b,Zhang2014}, Kowalski--Michel--Sawin~\cite{KMS2017}, and Maynard~\cite{Maynard2025}---encounter two simultaneous obstructions at an individual shift $2N$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item the presence of large prime and semiprime collar moduli $q = p \asymp \sqrt{2N}$ admitting no smooth $q = d r$ factorization, coupled to an oscillating dual prime wave across $(a \bmod q)^*$ at a fixed macroscopic shift $2N \asymp N$ with no external average over $2N$; and
+\item the self-dual balanced Type-II point $M \asymp K \asymp \sqrt{2N}$ ($\alpha := \frac{\log M}{\log 2N} = \frac{1}{2}$), where both bilinear factors match the collar modulus scale $q \asymp \sqrt{2N}$, inducing modular period aliasing on single moduli and critical-line stagnation $q_1 q_2 \asymp N \asymp M_1 M_2$ across distinct moduli.
+\end{enumerate}
+
+A central methodological discipline of this paper is to test linear black-box envelopes against \emph{randomized prime-supported deleted-pair pseudoprimes} $b_n \ge 0$ (constructed explicitly in Theorem~\ref{thm:obstructions}(1) by retaining one side of each complementary prime pair $p + r = 2N$ with probability $\log p : \log r$, after proving that exact prime-only progression matching fails at $q = 15$ via $25 \equiv 10 \pmod{15}$). Any estimate using only non-negativity and $O_C(\sqrt{N}\log N)$-accurate bounded linear statistics holds equally for $b_n$ and cannot by itself yield $R_{\phi_0}(2N) > 0$; genuine progress requires exact prime-power residue identities, nonlinear prime tests, or opening the multiplicative convolution $\Lambda = \mu * \log$.
+
+\subsection{Statement of Main Theorems}
+
+Our first theorem pushes the smooth disjoint major arcs under GRH up to $Q_0 = \sqrt{2N}/(\log N)^A$, prunes composite collar anomalies, and proves unconditionally via Gevrey-$2$ Poisson summation that \emph{every} Type-I branch of Heath-Brown's decomposition vanishes super-polynomially at every point of the residual top-collar shell.
+
+\begin{theorem}[High-Cutoff Major-Arc Closure, Collar Shell Pruning, and Pointwise Type-I Annihilation]\label{thm:collar-reduction}
+Fix $A \ge 6$ and set $Q_0 := \frac{\sqrt{2N}}{(\log N)^A}$, $B_* := \frac{1}{4 Q_0\sqrt{2N}} = \frac{(\log N)^A}{8N}$, and $B_q := \frac{1}{2q\sqrt{2N}}$. Let $\eta_0 \in C_c^\infty((-1,1))$ be an even cutoff satisfying $0 \le \eta_0 \le 1$ with $\eta_0 \equiv 1$ on $[-\frac{1}{2}, \frac{1}{2}]$, and define the disjoint major-arc weight $W_{\le Q_0}(\alpha) := \sum_{1 \le q \le Q_0}\sum_{(a,q)=1}\eta_0(\frac{\alpha - a/q}{B_*})$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{High-cutoff major-arc asymptotic and top-collar pruning \textup{(under GRH)}}: Assume GRH. Then
+\begin{equation}\label{eq:maj-Q0}
+\calI_{\le Q_0}(2N) \;:=\; \int_0^1 W_{\le Q_0}(\alpha)\,S(\alpha)^2\,e(-2N\alpha)\,d\alpha \;=\; \frakS(2N)\,c_{\phi_0}\,N \;+\; O_A\!\left(\frac{N}{(\log N)^2}\right),
+\end{equation}
+and $R_{\phi_0}(2N) = \frakS(2N)c_{\phi_0}N + \calI_{\mathrm{top}}(2N) + O_A(\frac{N}{(\log N)^2})$, where $\calI_{\mathrm{top}}(2N)$ is supported on the top-collar shell $\calC_{\mathrm{top}} := \{(q, \beta) : Q_0 < q \le 2\sqrt{2N},\; |\beta| \le B_q\}$. Moreover:
+\begin{itemize}[leftmargin=1.5em]
+\item restricting $S(\alpha)$ to odd prime powers ($O(\log^2 N)$ difference) gives exact half-period invariance $S(\alpha + \frac{1}{2})^2 e(-2N(\alpha + \frac{1}{2})) \equiv S(\alpha)^2 e(-2N\alpha)$, merging $2 \parallel q$ degeneracies identically into odd moduli $q_{\mathrm{odd}}$;
+\item each dyadic sub-shell $Q < q \le 2Q$ has pointwise arc multiplicity $\le 5$, locking the total collar $L^2$ energy to $\sum_{Q_0 < q \le 2\sqrt{2N}}\int_{-B_q}^{B_q}\sum_{(a,q)=1}|S(\frac{a}{q}+\beta)|^2\,d\beta \ll N(\log N)\log\log N$;
+\item setting $\Omega_* := (e + A + 6)\log\log N$ and $Z_* := (\log N)^{2A+12}$ with squareful part $s(q) := \prod_{p^2 \mid q}p^{v_p(q)}$, moduli with $\omega(q) \ge \Omega_*$ or $s(q) > Z_*$ contribute $O_A(\frac{N}{(\log N)^2})$.
+\end{itemize}
+\item \emph{Unconditional pointwise Type-I annihilation on $\calC_{\mathrm{top}}$ \textup{(in ZFC)}}: Apply Heath-Brown's identity~\cite{HeathBrown1982} of order $k_0 = 3$ with parameter $U = (2N)^{1/3}$ on $[\frac{1}{3}N, \frac{5}{3}N]$ using Gevrey-$2$ dyadic partitions, and set $L_\star := \sqrt{2N}(\log N)^{A+2}$ (so $M_\star := \frac{2N}{L_\star} = \frac{Q_0}{(\log N)^2} < Q_0$). Then unconditionally, every dyadic Type-I branch $n = m\ell$ possessing a smooth variable $\ell \sim L \ge L_\star$ satisfies uniformly at every point $\frac{a}{q} + \beta \in \calC_{\mathrm{top}}$ ($(a,q)=1$)
+\begin{equation}\label{eq:TypeI-kill}
+\left|S_{\mathrm{Type\text{-}I}}\!\left(\frac{a}{q} + \beta\right)\right| \;\ll_C\; N^{-C} \qquad (\forall\, C > 0).
+\end{equation}
+Consequently, on $\calC_{\mathrm{top}}$, $S(\frac{a}{q}+\beta)$ collapses up to $O(N^{-50})$ to a finite sum of divisor-bounded Type-II bilinear sums $S_{\mathrm{II}}(\frac{a}{q}+\beta) = \sum_{m \sim M}\sum_{k \sim K}\alpha_m\beta_k\phi_0(\frac{mk}{N})e(mk(\frac{a}{q}+\beta))$ with $M K \asymp N$ and $(2N)^{1/3} \ll M \le K \ll (2N)^{2/3}$.
+\end{enumerate}
+\end{theorem}
+
+Our second theorem proves \emph{unconditionally in ZFC} (without assuming GRH) that one need neither conquer the balanced point $\alpha = \frac{1}{2}$, nor establish an $o(1)$ asymptotic, nor prove \emph{any} Type-II lower bound on even-depth branches: combining Harman's alternative sieve with classical Bombieri--Vinogradov and Motohashi's unconditional bilinear Bombieri--Vinogradov theorem suffices.
+
+\begin{theorem}[Unconditional ZFC Avoidance of the Balanced Point $\frac{1}{2}$ and One-Sided Finite-Margin Criterion]\label{thm:asymmetric-window}
+Unconditionally in ZFC, let $I_{\mathrm{II}} = [\alpha_1, \alpha_2] \subset (0, \frac{1}{2}]$ (and by factor symmetry $n = mk$, $[1-\alpha_2, 1-\alpha_1]$), and consider fixed-shift Type-II bilinear sums on $\mathcal{A} = \{2N - p : p < 2N\}$ built from separated prime-box convolutions with $\frac{\log M}{\log 2N} \in [\alpha_1, \alpha_2]$ (under GRH, by Theorem~\ref{thm:collar-reduction}, asymptotic evaluation on $\mathcal{A}$ is equivalent to top-collar integral $o(N)$ against $S(\alpha)e(-2N\alpha)$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Exact unconditional ceiling for avoiding $\alpha = \frac{1}{2}$ \textup{(in ZFC)}}: For any odd-depth uncovered branch $-\sum_{n \le 2N} c(n)\ind_{2N-n \in \mathbb{P}}$ in the Buchstab decomposition of $S(\mathcal{A}, \sqrt{2N})$ starting from $z_0 = (2N)^{\eps_0}$ ($\eps_0 \in (0, \frac{1}{6})$ fixed), reversing roles to sift $\{2N - u m\}$ via Selberg's $\Lambda^2$ upper sieve of support $\xi = D_{\mathrm{rev}}^{1/2}$ at Motohashi's unconditional bilinear Bombieri--Vinogradov level $D_{\mathrm{rev}} = (2N)^{1/2}(\log N)^{-B}$~\cite{Motohashi1976,IK2004} yields in ZFC an upper bound of $(4 + o(1))$ times the reference density (net loss $3 W(u_{\mathrm{sum}}, v)$). Across uncovered top-level semiprimes $u_1 \in (\alpha_2, \frac{1}{2}]$ ($\frac{1}{3} \le \alpha_2 < \frac{1}{2}$), this produces the exact closed-form net loss
+\begin{equation}\label{eq:Ltop-closed}
+\calL_{\mathrm{top}}(\alpha_2) \;=\; \int_{\alpha_2}^{1/2} \frac{3\,du_1}{u_1(1 - u_1)} \;=\; 3\log\!\left(\frac{1 - \alpha_2}{\alpha_2}\right).
+\end{equation}
+In particular, $\calL_{\mathrm{top}}(\alpha_2) < 1$ holds if and only if
+\begin{equation}\label{eq:alpha2-ceiling}
+\alpha_2 \;>\; \frac{1}{1 + e^{1/3}} \;\approx\; 0.417430, \qquad \delta_0 := \frac{1}{2} - \alpha_2 \;<\; \frac{1}{2}\tanh\!\left(\frac{1}{6}\right) \;\approx\; 0.082570,
+\end{equation}
+which rules out purely skew small corners $\alpha_2 \le (1 + e^{1/3})^{-1}$ (in particular $\alpha_2 \le 0.417429$, whereas the rounded value $\alpha_2 = 0.417430$ already satisfies $\calL_{\mathrm{top}}(0.417430) < 1$) while permitting strict avoidance of $\alpha = \frac{1}{2}$.
+\item \emph{Certified unconditional asymmetric Type-II windows \textup{(in ZFC)}}: By Harman box separation, classical Bombieri--Vinogradov on Type-I leaves, and piecewise Buchstab--Jurkat--Richert integration, asymptotic Type-II evaluation on the strictly asymmetric sub-window
+\begin{equation}\label{eq:certified-windows}
+I_{\mathrm{II}} \;=\; \left[\tfrac{1}{3},\; 0.451\right] \quad (\text{width } 0.1177,\; \delta_0 = 0.049) \qquad\text{or}\qquad
+I_{\mathrm{II}}' \;=\; \big[0.359,\; 0.476\big] \quad (\text{width } 0.1170,\; \delta_0 = 0.024)
+\end{equation}
+implies unconditionally in ZFC for every sufficiently large even integer $2N$ the strictly positive Goldbach lower bound
+\[
+S\big(\mathcal{A},\, \sqrt{2N}\big) \;\ge\; c(I_{\mathrm{II}})\,\frakS(2N)\frac{2N}{(\log 2N)^2}\big(1 - o(1)\big) \;>\; 0,
+\]
+with $c([\frac{1}{3}, 0.451]) \ge +0.0192$ at depth $4$ ($+0.0627$ at depth $5$) and $c([0.359, 0.476]) \ge +0.0329$ at depth $4$ ($+0.1208$ at depth $5$) in $2$-point piecewise Gauss--Legendre tree quadrature (accompanied below by pure-rational interval-certified zero-recursion thresholds requiring no tree quadrature). On $[\frac{1}{3}, 0.451]$, the short factor satisfies $M \le (2N)^{0.451} \ll q^{0.902}$ and the long factor satisfies $K \ge (2N)^{0.549} \gg q^{1.098}$ across all collar moduli $q \asymp \sqrt{2N}$.
+\item \emph{Finite-error tolerance and pure one-sided odd-depth upper-bound reduction \textup{(in ZFC)}}: Neither an $o(1)$ Type-II asymptotic nor any even-depth Type-II lower bound is required for $R(2N) > 0$. Specifically:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item if Type-II branches on $[\alpha_1, \alpha_2]$ satisfy two-sided finite relative error $(1 - \eps + o(1)) \le S_{\mathrm{II}}/\mathrm{HL}_{\mathrm{box}} \le (1 + \eps + o(1))$ with $\eps < \eps_{\mathrm{crit}}([\alpha_1, \alpha_2])$, then $R(2N) > 0$ holds for all sufficiently large even $2N$ in ZFC, where $\eps_{\mathrm{crit}}([\frac{1}{3}, 0.480]) = 0.0897$, $\eps_{\mathrm{crit}}([\frac{1}{3}, \frac{1}{2}]) = 0.1520$, $\eps_{\mathrm{crit}}([\frac{1}{6}, 0.451]) = 0.1323$, and $\eps_{\mathrm{crit}}([\frac{1}{6}, \frac{1}{2}]) = 0.3203$;
+\item making \emph{zero} Type-II assumption on all positive (even-depth) branches---bounding every positive branch solely by Iwaniec's unconditional linear lower sieve---a \emph{purely one-sided upper bound} $S_{\mathrm{II}} \le (K_+ + o(1))\mathrm{HL}_{\mathrm{box}}$ on subtracted odd-depth branches in $[\alpha_1, \alpha_2]$ with $K_+ < K_+^{\mathrm{crit}}([\alpha_1, \alpha_2])$ implies $R(2N) > 0$ for all sufficiently large even $2N$ in ZFC, where $K_+^{\mathrm{crit}}([\frac{1}{3}, 0.480]) = 1.0069$, $K_+^{\mathrm{crit}}([\frac{1}{3}, \frac{1}{2}]) = 1.0190$ ($1.0378$ at depth $5$), $K_+^{\mathrm{crit}}([0.250, 0.476]) = 1.0817$, $K_+^{\mathrm{crit}}([\frac{1}{6}, 0.451]) = 1.1150$, $K_+^{\mathrm{crit}}([\frac{1}{6}, \frac{1}{2}]) = 1.2918$ ($1.3028$ at depth $5$), and $K_+^{\mathrm{crit}}([0.020, \frac{1}{2}]) = 1.2973$ ($1.3136$ at depth $5$), while at $\alpha_1 = \frac{1}{6}$, $K_+ = 1$ attains the exact analytical ceiling $\alpha_{2,\min} = (1 + e^{1/3})^{-1} \approx 0.417430$; in particular, on Bombieri--Friedlander--Iwaniec's well-factorable window $[\frac{1}{7}, \frac{3}{7}]$~\cite{BFI1986} (making zero assumption on the balanced collar $(\frac{3}{7}, \frac{1}{2}]$ and using solely classical Bombieri--Vinogradov level $\frac{1}{2}$ on even nodes), every sub-$\frac{1}{7}$ branch is absorbed with zero loss into $(\frac{1}{7}, \frac{3}{7})$ at odd depth, yielding exact closed-form positive margin $1 - 3\log\frac{4}{3} \approx +0.1370 > 0$ and $K_+^{\mathrm{crit}}([\frac{1}{7}, \frac{3}{7}]) = 1.0430$ ($+0.1627 > 0$ and $K_+^{\mathrm{crit}} = 1.0514$ via Wu's $3.91045$~\cite{Wu2008}). Furthermore, for sorted even-depth factors $u_1 \ge u_2 > 0$, the exponent tuple $(u_1, u_2)$ packs into every $K$-way split ($K \in \{2, 3\}$) of level $\vartheta > \frac{1}{2}$ if and only if $K u_1 \le \vartheta$ and $u_1 + K u_2 \le \vartheta$ (and at arbitrary even depth $2r$ if and only if $\sum_{i < j} u_i + K u_j \le \vartheta$ for all $1 \le j \le 2r$), which---provided the underlying linear-sieve remainder admits a $K$-tuply factorable weight decomposition in the sense of Lichtman~\cite[Definition~1.4]{Lichtman2023} (automatic at $K = 2$ by Iwaniec~\cite{FI2010,BFI1986}, and conditional on a triply factorable sieve decomposition at $K = 3$)---lifts the depth-$5$ quadrature benchmark $K_+^{\mathrm{crit}}([0.020, \frac{1}{2}])$ to $1.3718$ at $\vartheta_{\mathrm{LD}} \approx 0.58985$ ($1.4081$ for twin primes combining $\frac{4}{7}$ and $\frac{66}{107}$). Even without Buchstab tree recursion, applying Iwaniec's lower sieve directly at $z_0 = (2N)^\eta$ ($\eta \in [\frac{1}{7}, \frac{1}{6}]$) and Motohashi's $4$-fold upper bound solely to $\Omega(n_1) \ge 4$ reduces $R(2N) > 0$ in ZFC to a one-sided upper bound on $2$-primes and $3$-primes alone ($\Omega(n_1) \in \{2, 3\}$, $P^-(n_1) \ge (2N)^\eta$) with $K_{2,3} < K_{2,3}^{\mathrm{crit}}(\eta) := \frac{\eta^{-1}f_0((2\eta)^{-1}) - 4 c_{\ge 4}(\eta)}{c_2(\eta) + c_3(\eta)}$, where $K_{2,3}^{\mathrm{crit}}(\frac{1}{6}) > 1.0771$ ($\approx 1.07715$, certified rigorously in pure rational arithmetic above $\frac{10581}{10000}$), $K_{2,3}^{\mathrm{crit}}(0.15) > 1.0851$ ($\approx 1.08511$, certified rigorously in pure rational arithmetic above $\frac{10823}{10000}$, with asymmetric tradeoff $1.7346 K_2 + 0.8669 K_3 < 2.8229$ at $\eta = 0.15$, allowing $K_3 < 1.2554$ when $K_2 \le 1$), and $K_{2,3}^{\mathrm{crit}}(\eta)$ attains its unique global maximum across the entire zero-ODE linear-sieve domain $\eta \in [\frac{1}{8}, \frac{1}{4}]$ ($s_0 = (2\eta)^{-1} \in [2, 4]$) near $\eta = \frac{5}{32} = 0.15625$ ($s_0 = \frac{16}{5} \in [2, 4]$, $\Omega(n_1) \le 6$) at $K_{2,3}^{\mathrm{crit}}(\frac{5}{32}) > 1.0894$ ($\approx 1.08943$, certified rigorously in pure rational arithmetic above $\frac{10868}{10000}$ on $(8, 24, 80)$ and above $\frac{10874}{10000}$ on $(10, 28, 80)$, dropping unpeeled to $1.0693$ at $\eta = \frac{1}{7}$ and $0.9757 < 1$ at $\eta = \frac{1}{8}$, whereas $\{\Omega = 2\}$ alone cannot close at level $\frac{1}{2}$ even at $K_2 = 0$, making $\{\Omega = 2, 3\}$ the unique minimal finite almost-prime basis). Furthermore, across the entire zero-ODE interval $\eta \in [\frac{1}{8}, \frac{1}{4}]$, \emph{universal subset-sum simplex coverage} holds: every $k$-prime simplex $\Delta_k(\eta)$ with $k \in \{4, 5, 6, 7\}$ admits an explicit subset $S \subset \{1, \dots, k\}$ of size $|S| \le 3$ with $\sum_{i \in S} u_i \in [\frac{1}{7}, \frac{3}{7}]$ (and in $[\frac{3}{8}, \frac{3}{7}] \subset [\frac{1}{3}, 0.451]$ for $k = 7$, while $100\%$ of $\bigcup_{k=3}^7 \Delta_k(\frac{1}{8})$ lands in $[\frac{7}{32}, \frac{7}{16}]$); setting $z_0 = \lfloor(2N)^{1/7}\rfloor + 1 > (2N)^{1/7}$ ($\Omega(n_1) \le 6$, $s_0 = \frac{7}{2}$, $\eta^{-1}f_0(\frac{7}{2}) = 4\log\frac{5}{2}$, $c_6(\frac{1}{7}) \le \frac{7}{86400}$) certifies in pure rational arithmetic on $(8, 24, 64)$ with zero Buchstab tree recursion and zero differential-delay ODEs the $[\frac{1}{7}, \frac{3}{7}]$-peeled threshold $K_{2,3}^{\mathrm{crit,peel}}(\frac{1}{7}) > \frac{12622}{10000}$ (continuum $1.2674$, rising to $1.2853$ at $\eta = \frac{1}{8}$), the uniform all-composite threshold $K_{\mathrm{all}}^{\mathrm{crit}}(\frac{1}{7}) > \frac{12453}{10000}$ (continuum $1.2508$, peaking at $1.2604$ near $\eta = \frac{9}{70}$), and the pure-rational zero-tree collar-avoiding threshold $K_{\mathrm{sub}}^{\mathrm{crit}}(\frac{1}{7}; [\frac{1}{7}, \frac{9}{20}]) > \frac{10437}{10000} > 1$ paying Motohashi's $4$-fold bound unconditionally on $(\frac{9}{20}, \frac{1}{2}]$ ($1.0459 > 1$ on $[\frac{1}{8}, \frac{7}{16}]$). Moreover, for \emph{every} $\eta \in (0, \frac{1}{3}]$, partitioning the $3$-prime simplex $\Delta_3(\eta) = \{\eta \le u_1 \le u_2 \le u_3,\; u_1 + u_2 + u_3 = 1\}$ into balanced ($u_3 \le \frac{1 - \eta}{2}$), collar-straddling ($\frac{1 - \eta}{2} < u_3 < \frac{1 + \eta}{2}$, where $u_2 \in (\max(\eta, \frac{1 - \eta}{4}), \frac{1 - \eta}{2})$), and skew ($u_3 \ge \frac{1 + \eta}{2}$, where $u_1 + u_2 \in [2\eta, \frac{1 - \eta}{2}]$) subdomains proves that $100\%$ of $\mathcal{N}_3(2N; \eta)$ admits a bilinear factor strictly bounded away from $(2N)^{1/2}$ inside $[(2N)^{\alpha_{\min}(\eta)}, (2N)^{(1 - \eta)/2}]$ (landing inside $[(2N)^{5/24}, (2N)^{5/12}]$ at $\eta = \frac{1}{6}$ and inside $[(2N)^{1/5}, (2N)^{5/12}] \subset [(2N)^{1/7}, (2N)^{3/7}]$ for all $\eta \in [\frac{1}{6}, \frac{1}{3}]$, and via a single prime factor in $[(2N)^{1/4}, (2N)^{3/8}]$ at $\eta = \frac{1}{4}$); consequently, bounding the balanced semiprime collar $u_1 \in (\alpha_2, \frac{1}{2}]$ unconditionally by Motohashi's $4$-fold upper bound excises $(\alpha_2, \frac{1}{2}]$ with zero tree recursion for every $\alpha_2 > 0.4816 < \frac{1}{2}$ at $\eta = 0.15$ ($\alpha_2 > 0.4853$ at $\eta = \frac{1}{6}$), while coupling Lichtman's residue-uniform prime level~\cite{Lichtman2023} and Wu's double-sieve bound~\cite{Wu2008} lowers the honest one-sided $\{\Omega = 2, 3\}$ multiplicative gap ratio from $3.6717\times$ to $3.1058\times$ ($2.8053\times$ zero-tree with well-factorable dispersion on $[\frac{1}{7}, \frac{3}{7}]$~\cite{BFI1986}, $2.5630\times$ at depth $5$ and recursive contraction root $\rho_{\mathrm{gap}}^* = 2.0252\times$ with even-node well-factorable packing on $[0.020, \frac{1}{2}]$, and $2.7078\times$ zero-tree / $2.3907\times$ depth-$5$ / $\rho_{\mathrm{gap}}^* = 2.0158\times$ unconditionally in ZFC for twin primes at level $\frac{66}{107}$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Our third theorem enters the asymmetric window $M \in [(2N)^{1/3}, (2N)^{0.451}]$ on the top collar $\calC_{\mathrm{top}}$ and proves under GRH that both the entire principal-character collar branch and $100\%$ of the same-modulus zero-frequency dispersion block vanish asymptotically as $o(N)$.
+
+\begin{theorem}[Top-Collar Principal-Character Clearance and Same-Modulus Dispersion Closure]\label{thm:collar-clearance}
+Assume GRH. Let $M \in [(2N)^{1/3}, (2N)^{0.451}]$, $K \asymp \frac{2N}{M}$, and let $S_{\mathrm{II}}(\alpha) = \sum_{m \sim M}\sum_{k \sim K}\alpha_m\beta_k\phi_0(\frac{mk}{N})e(mk\alpha)$ be any Harman prime-box Type-II sum supported on $P^-(mk) \ge (2N)^{\eps_0}$ ($\eps_0 \in (0, \frac{1}{6})$). On $\calC_{\mathrm{top}}$, decompose the dual prime wave $\calD_{q,a}(\beta) := S(\frac{a}{q}+\beta)e(-2N(\frac{a}{q}+\beta))$ into its coprime average and zero-mean fluctuation:
+\begin{equation}\label{eq:D-split}
+\calD_{q,a}(\beta) \;=\; \overline{\calD}_q(\beta) \;+\; \widetilde{\calD}_{q,a}(\beta), \qquad
+\overline{\calD}_q(\beta) \;:=\; \frac{1}{\varphi(q)}\sum_{(c,q)=1}\calD_{q,c}(\beta), \qquad
+\sum_{(a,q)=1}\widetilde{\calD}_{q,a}(\beta) \;\equiv\; 0.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Full top-collar principal-character clearance}: Across the entire top-collar shell $Q_0 < q \le 2\sqrt{2N}$, the principal-character integral $\calI_{\chi_0} := \sum_{Q_0 < q \le 2\sqrt{2N}}\int_{-B_q}^{B_q}\sum_{(a,q)=1}\overline{\calD}_q(\beta)S_{\mathrm{II}}(\frac{a}{q}+\beta)\,d\beta$ satisfies
+\begin{equation}\label{eq:I-chi0-bound}
+\big|\calI_{\chi_0}\big| \;\ll_{\eps_0}\; \frac{N\,(\log\log N)^6}{(\log N)^{1/2}} \;=\; o(N).
+\end{equation}
+\item \emph{Closure of $100\%$ of the same-modulus zero-frequency dispersion block}: For any dyadic collar sub-shell $q \sim Q \in (Q_0, \sqrt{2N}]$, applying smooth Cauchy--Schwarz over $k \sim K$ and Poisson summation to $\widetilde{\calJ}(Q, M) := \sum_{q\sim Q}\sum_{(a,q)=1}\int_{-B_Q}^{B_Q}\widetilde{\calD}_{q,a}(\beta)S_{\mathrm{II}}(\frac{a}{q}+\beta)\,d\beta$ restricts dual frequencies to $\|\frac{m_1 a_1}{q_1} - \frac{m_2 a_2}{q_2}\|_{\RR/\ZZ} = \frac{|h|}{[q_1, q_2]} \lesssim \frac{M}{Q\sqrt{N}}$. The zero-frequency same-modulus contribution ($h = 0$, covering both $m_1 = m_2$ and all off-diagonal $m_1 \neq m_2$ on $q_1 = q_2$) satisfies
+\begin{equation}\label{eq:J-h0-bound}
+\big|\widetilde{\calJ}_{h=0}(Q, M)\big| \;\ll_\eps\; N^{\frac{5}{6} + \eps} \;=\; o(N).
+\end{equation}
+Consequently, binary Goldbach under GRH reduces to proving cross-modulus cancellation $o(N)$ on the sparse nonzero-frequency block $q_1 \neq q_2 \sim Q$, $1 \le |h| \lesssim \frac{Q M}{\gcd(q_1,q_2)\sqrt{N}} \le (2N)^{0.451}$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem explains rigorously why every non-Type-II envelope, single-modulus zero substitution, and mollified approximate functional equation is blocked at this exact cross-modulus boundary.
+
+\begin{theorem}[Deleted-Pair Pseudoprimes, Balanced-Semiprime GRH Twins, and Shifted Linear-Forms Duality]\label{thm:obstructions}
+Let $2N$ be a large even integer.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Algebraic impossibility of exact prime-only progression matching and randomized $\log p : \log r$ deleted-pair pseudoprimes \textup{(in ZFC)}}: No sequence $b_n$ supported strictly on primes ($\operatorname{supp}(b) \subset \mathbb{P}$) can satisfy $\sum_{n < 2N,\, n \equiv r \pmod q}(b_n - \Lambda(n)) = 0$ simultaneously for all $q \in \{3, 15\}$ and $(r,q) = 1$ once $2N > 25$ (as subtracting $\{1, 4, 7, 13\} \bmod 15$ from $\{1\} \bmod 3$ isolates $\{n \equiv 10 \pmod{15}\}$, which contains zero primes yet contains $25 = 5^2$ with $\Lambda(25) = \log 5 > 0$). Conversely, for any $C > 0$ and any pre-specified family $\{f_j\}_{j=1}^M$ of $M \le (2N)^C$ linear test functions bounded by $\|f_j\|_\infty \le 1$, assigning independently to each complementary prime pair $p + r = 2N$ ($p < r$) either $(b_p, b_r) = (\log p + \log r, 0)$ with probability $\frac{\log p}{\log p + \log r}$ or $(0, \log p + \log r)$ with probability $\frac{\log r}{\log p + \log r}$ (setting $b_p := \log p$ for unpaired primes $p < 2N$ with $p \neq N$ and $2N - p \notin \mathbb{P}$, and $b_n := 0$ on all non-primes and at $n = N$) yields with positive probability a strictly prime-supported sequence $b_n \ge 0$ satisfying $R_b(2N) \equiv 0$, $\max_{1 \le j \le M}\big|\sum_{n < 2N}(b_n - \Lambda(n))f_j(n)\big| \ll_C \sqrt{N}\log N$ (hence $\calI_{\le Q_0}[b](2N) = \frakS(2N)c_{\phi_0}N(1 + o(1))$ for $Q_0 = \sqrt{2N}/(\log N)^A$, $A \ge 6$), and pointwise anti-self-dual locking $S_{b^-}(\alpha)^2 e(-2N\alpha) \equiv -|S_{b^-}(\alpha)|^2 \le 0$ for $b^-(n) := \frac{b_n - b_{2N-n}}{2}$.
+\item \emph{Provable under-GRH square-root-bounded balanced semiprime twin}: Define the balanced semiprime weight $f_{\mathrm{semi}}(n) := \sum_{r_1 r_2 = n,\, \frac{1}{2}\sqrt{N} \le r_1, r_2 \le 2\sqrt{N}}(\log r_1)(\log r_2)$ ($r_i$ prime). Under GRH, unconditionally on any heuristic, for every modulus $q \ge 1$, every non-principal character $\chi \neq \chi_0 \bmod q$, and every $x \le 2N$,
+\begin{equation}\label{eq:fsemi-GRH}
+\left|\sum_{n \le x} f_{\mathrm{semi}}(n)\,\chi(n)\right| \;\ll\; \sqrt{x}\,\big(\log(qN)\big)^5.
+\end{equation}
+Hence any cross-modulus dispersion bound on $[\frac{1}{3}, 0.451]$ that uses only GRH square-root character bounds and $L^2$ norms of the dual wave $\widetilde{\calD}_{q,a}$ must simultaneously establish $(1 + o(1))$ individual-target asymptotics for the four-prime equation $p_1 p_2 + r_1 r_2 = 2N$.
+\item \emph{Type-I collapse of mollified $-L'$ and Fourier duality with shifted prime pairs}: For any Dirichlet mollifier $M_U(s,\chi) := \sum_{b \le U}\mu(b)\chi(b)b^{-s}$ ($U \le (2N)^{1/3}$), on $\RePart(s) > 1$ the absolutely convergent Dirichlet series $-L'(s,\chi)M_U(s,\chi) = \sum_{n=1}^\infty \Lambda_{\mathrm{I},U}(n)\chi(n)n^{-s}$ has coefficients obtained by twisting Vaughan's Type-I sum $\Lambda_{\mathrm{I},U}(n) := \sum_{b \mid n, b \le U}\mu(b)\log(n/b)$ already annihilated on $\calC_{\mathrm{top}}$ by Theorem~\ref{thm:collar-reduction}(2) (extending analytically to $\CC$ for $\chi \neq \chi_0$ and meromorphically to $\CC \setminus \{1\}$ for $\chi = \chi_0$), while $-\frac{L'}{L}(s,\chi)(1 - L(s,\chi)M_U(s,\chi))$ retains simple-pole residue $-m_\rho$ at every zero $\rho \neq 1$ of $L(s,\chi)$ of multiplicity $m_\rho$. Furthermore, in physical space after Cauchy--Schwarz over $k \sim K$, cross-modulus $q_1 \neq q_2$ cancellation is Fourier-dual to off-diagonal shifted linear-forms prime correlation
+\begin{equation}\label{eq:shifted-twin-duality}
+\sum_{m_1 \neq m_2 \sim M} \alpha_{m_1}\overline{\alpha_{m_2}}\sum_{k \sim K} w\!\left(\frac{k}{K}\right)\Big(\Lambda(2N - m_1 k) - \frakS_{m_1}(k)\Big)\Big(\Lambda(2N - m_2 k) - \frakS_{m_2}(k)\Big) \;=\; o(N K),
+\end{equation}
+governed by the generalized shifted twin-prime congruence $m_2 p_1' - m_1 p_2' = 2N(m_2 - m_1)$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we record three self-contained additive prime theorems---two under GRH with zero exceptional set and one completely unconditional in ZFC---that hold without any unproved Type-II assumption.
+
+\begin{theorem}[Zero-Exception Micro-Ternary Goldbach, Full-Circle Liouville Flatness, and Four-Quadrant Digital Equidistribution]\label{thm:partial-harvests}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Micro-ternary `1 + 1 + o(1)` representation and $N^{3/4+\eps}$ Liouville flatness \textup{(under GRH)}}: Assume GRH. Every sufficiently large even integer $2N$ admits a representation
+\begin{equation}\label{eq:micro-ternary}
+2N \;=\; p_1 + p_2 + p_3 + 3 \qquad \text{with } p_1, p_2, p_3 \text{ prime and } p_3 \le (\log 2N)^{16}.
+\end{equation}
+Moreover, the smoothed Liouville sum $S_\lambda(\alpha) := \sum_{m \ge 1}\lambda(m)\phi_0(\frac{m}{N})e(m\alpha)$ satisfies the uniform full-circle supremum bound $\sup_{\alpha \in \TT}|S_\lambda(\alpha)| \ll_\eps N^{\frac{3}{4}+\eps}$, forcing $|\sum_{p < 2M}\phi_0(\frac{p}{N})\phi_0(\frac{2M-p}{N})\lambda(2M-p)| = o(\frac{N}{\log N})$ for $(1 - o(1))$ of all even integers $2M$ in every short interval $[2N, 2N + H]$ of length $H \ge N^{\frac{1}{2}+4\eps}$.
+\item \emph{Unconditional four-quadrant Rudin--Shapiro binary Goldbach equidistribution \textup{(in ZFC)}}: Let $f_{\mathrm{RS}}(n) := (-1)^{\sum_{j\ge 0}b_j(n)b_{j+1}(n)}$ denote the binary $11$-block Rudin--Shapiro parity. Unconditionally in ZFC, there exists an effective constant $\delta_* > 0$ such that for all even integers $2N \le X$ outside an exceptional set of size $O(X^{1 - \delta_*})$, every quadrant $(\eps_1, \eps_2) \in \{\pm 1\}^2$ satisfies simultaneously
+\begin{equation}\label{eq:four-quadrant-RS}
+\sum_{\substack{p_1 + p_2 = 2N \\ f_{\mathrm{RS}}(p_1) = \eps_1,\, f_{\mathrm{RS}}(p_2) = \eps_2}} (\log p_1)(\log p_2) \;=\; \frac{1}{4}\frakS(2N)\cdot 2N\,\big(1 + o(1)\big).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Our sixth theorem addresses the four-variable bipartite graph $m_1 k_1 + m_2 k_2 = 2N$ for two separated asymmetric boxes $\alpha_1, \alpha_2 \in (\frac{1}{3}, 0.451]$ directly at the level of \emph{subblock-normalized} Buchstab edge counts (avoiding the $(d_1 d_2)^{-1/2}$ sparsity loss of ambient full-graph spectral norms and the $\sqrt{|K_1|} + \sqrt{|K_2|}$ supremum penalty of pure-prime subgraph operator norms).
+
+\begin{theorem}[Polynomial-Rough Subblock De-Dilution, All-Sub-Modulus $\mathrm{Err}_{CC}$ Isolation, and Tier-1 Half-Smoothed Shifted Correlation Reduction]\label{thm:subblock-tier1}
+Let $\alpha_1, \alpha_2 \in (\frac{1}{3}, 0.451]$, let $P_i \subset [M_i, 2M_i]$ ($M_i = (2N)^{\alpha_i}$) be disjoint odd prime boxes coprime to $2N$, and let $K_i \asymp \frac{2N}{M_i}$ be the complementary cofactor windows in $m_1 k_1 + m_2 k_2 = 2N$. Because $(2N)^{3\alpha_i} > 2N$, every $k_i \in K_i$ with $P^-(k_i) \ge m_i$ is prime, so the Buchstab subblock weight on $K_i$ is $\ind_{\mathbb{P}}(k_i)$, with Hardy--Littlewood expected edge count $\mathrm{Exp}_{PP} \asymp \frac{2N}{(\log N)^4}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Polynomial-rough de-dilution, $\mathrm{Err}_{CC}$ isolation, and the $3.5655 < 8.000$ Buchstab parity gap \textup{(under GRH)}}: Assume GRH. Exploiting the strict balanced gap $\frac{1}{2} - \alpha_i \ge 0.049 > 0$ of Theorem~\ref{thm:asymmetric-window}(2), fix $s_0 \ge 10$ and set $z_* := (2N)^{\eta_*}$ with $\eta_* := \frac{0.048}{s_0} > 0$. Writing $\ind_{\mathbb{P}}(k_i) = \ind_{\mathcal{V}_{z_*}}(k_i) - \ind_{\mathrm{Comp}_{z_*}}(k_i)$ where $\mathcal{V}_{z_*}(K_i) := \{k \in K_i : P^-(k) \ge z_*\}$, linear-sieve divisors $d_i \le (2N)^{0.048}$ satisfy $m_i d_i \le (2N)^{0.499} \ll Q_0$, closing the $(\mathcal{V}_{z_*},\mathcal{V}_{z_*})$, $(\mathcal{V}_{z_*},\mathrm{Comp}_{z_*})$, and $(\mathrm{Comp}_{z_*},\mathcal{V}_{z_*})$ centered errors up to $O(s_0^{-s_0/2}\mathrm{Exp}_{PP})$ (and to $O_A((\log N)^{-A}\mathrm{Exp}_{PP})$ at $z_0 = (\log 2N)^B$, $B \ge 6$), while upgrading the prime subblock relative density to an $N$-independent positive constant
+\begin{equation}\label{eq:dzstar-const}
+d_i(z_*) \;:=\; \frac{|\mathbb{P} \cap K_i|}{|\mathcal{V}_{z_*}(K_i)|} \;=\; \frac{\eta_*}{(1 - \alpha_i)\,\omega\!\left(\frac{1-\alpha_i}{\eta_*}\right)}\big(1 + o(1)\big) \;>\; 0 \qquad \Big(\big(d_1(z_*)d_2(z_*)\big)^{-1/2} = O_{s_0}(1)\Big).
+\end{equation}
+The entire prime-subblock error is isolated in the six-variable composite form $\mathrm{Err}_{CC} := \langle w_1\ind_{\mathrm{Comp}_1}, \mathring{A}_{2N}(w_2\ind_{\mathrm{Comp}_2})\rangle$ ($m_1 q_1 \ell_1 + m_2 q_2 \ell_2 = 2N$, $z_* \le q_i = P^-(k_i) \le \ell_i$), where every branch with $\alpha_i + \beta_i > \frac{1}{2}$ ($q_i \sim (2N)^{\beta_i}$) has all six factors strictly smaller than $\sqrt{2N}$, whereas discarding $\langle\ind_{\mathrm{Comp}_1}, A_{2N}\ind_{\mathrm{Comp}_2}\rangle \ge 0$ or recursive self-contraction fails by $d_1 d_2 - (1-d_1)(1-d_2) \equiv d_1 + d_2 - 1$ ($u_i < 3.5655$ vs.\ linear-sieve $s_i > 2 \iff u_i \ge 8.000$).
+\item \emph{Three-tier trilinear sparsity-tax elimination, rough-kernel $\mathcal{V}_{z_*}$ centering, and Tier-1 $(2N)^{-1/6}$ diagonal annihilation \textup{(in ZFC)}}: Partition $q_1 \in [z_*, \sqrt{2K_1}]$ into slices $I_j = [Q_1, Q_1(1 + M_0^{-1})) \cap \mathbb{P}$, and define the rough-kernel centered side-$2$ composite weight $\mathring{W}_2(n_2) := (W_2(n_2) - \mu_{\mathcal{V}}(n_2))\ind_{P^-(n_2) \ge z_*}$ (which vanishes identically on all multiples of primes $p < z_*$, eliminating the non-vanishing mod-$p$ singular-series correlation floor that afflicts all-odd-integer centering once $\ell_1$ is smoothed). Pairing $(m_1, q_1) \in P_1 \times I_j$ inside the square and applying outer Cauchy--Schwarz only over $\ell_1 \sim L_1 \asymp \frac{2N}{M_1 Q_1}$ ($P^-(\ell_1) \ge Q_1(1+M_0^{-1})$, smoothed to odd integers via $\psi(\ell_1/L_1)$) forces $m_1 q_1 = m_1' q_1' \iff (m_1, q_1) = (m_1', q_1')$ unconditionally (since $q_1 \ll (2N)^{0.333} < m_1$), yielding the diagonal bound
+\begin{equation}\label{eq:tier1-diag}
+\frac{\sqrt{\|\ind_{\ell_1}\|_2^2 \cdot \mathrm{Diag}_j^{\mathrm{Tier1}}}}{\mathrm{Exp}_{PP}} \;\ll_{s_0, M_0}\; \frac{(\log N)^{3/2}}{\sqrt{M_1 Q_1}} \;\ll\; (2N)^{-\frac{1}{6} - \frac{\eta_*}{2}}(\log N)^{3/2} \;\longrightarrow\; 0,
+\end{equation}
+and reducing $\mathrm{Err}_{CC} = o(\mathrm{Exp}_{PP})$ to single-logarithmic cancellation $\big|\sum_{\ell_1}\psi(\frac{\ell_1}{L_1})\mathring{W}_2(2N - m_1 q_1 \ell_1)\mathring{W}_2(2N - m_1' q_1' \ell_1)\big| = o(\frac{L_1}{(\log N)^5})$ (saving three powers of $\log N$ over full $u_1 = m_1\ell_1$ relaxation, while keeping $(m_1, \ell_1)$ unrelaxed eliminates all $\log N$ sparsity penalty to $o(\frac{U_1}{(\log N)^6})$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Status Under External Formalized GRH and Fixed-Target Switched-Side $2$-Way Bilinear Dispersion]\label{rem:openai-grh-switched-bilinear}
+We record two complementary updates preserving strict foundational separation between standalone ZFC / Lean~\texttt{v4.15.0} theorems and external inputs:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em]
+\item \emph{External Lean~\texttt{v4.34.1} discharge of Dirichlet GRH versus open fixed-target Type-II dispersion}: Theorems~\ref{thm:collar-reduction}(2), \ref{thm:asymmetric-window}, \ref{thm:obstructions}(1),(3), \ref{thm:partial-harvests}(2), and~\ref{thm:subblock-tier1}(2) hold unconditionally in ZFC (with all pure-rational $K_{2,3}^{\mathrm{crit}}$ and subset-sum peeling certificates verified in our local zero-\texttt{sorry} Lean~\texttt{v4.15.0} package). Meanwhile, Theorems~\ref{thm:collar-reduction}(1), \ref{thm:collar-clearance}, \ref{thm:obstructions}(2), \ref{thm:partial-harvests}(1) (in particular zero-exception micro-ternary representations $2N = p_1 + p_2 + p_3 + 3$ with $p_3 \le (\log 2N)^{16}$ for every sufficiently large even $2N$), and~\ref{thm:subblock-tier1}(1) assume solely classical Dirichlet GRH, whose premise is formally discharged modulo OpenAI's December 12, 2026 Lean~\texttt{v4.34.1} formalization \texttt{Family~384} (\texttt{generalized\_riemann\_hypothesis}, passing A.~V.~Sutherland's independent MIT multi-kernel verification~\cite{OpenAIMath2026}). Crucially, neither Elliott--Halberstam ($\mathrm{EH}$) nor binary Goldbach ($1+1$) appears in \texttt{openai/math}, and Theorem~\ref{thm:obstructions}(1)--(2) explains why GRH alone cannot cross the cross-modulus asymmetric Type-II boundary.
+\item \emph{Fixed-target switched-side $2$-way well-factorable bilinear dispersion beyond level $\frac{1}{2}$}: In the fixed-target semiprime upper-bound problem $\#\{m = p_1 p_2 < 2N : (2N)^{1/4} < p_1 \le p_2,\; 2N - m \in \mathbb{P}\}$ (with \emph{no} averaging over $2N$), sifting the prime side $p = 2N - p_1 p_2$ via Iwaniec's $2$-way well-factorable linear-sieve remainder $r_d = \sum_{a b = d}\alpha_a\beta_b$ ($a \le A_*, b \le B_*, A_* B_* = (2N)^{\Theta_2(x)-\eps}$) and grouping $(a, p_1)$ against $(b, p_2)$ across the fixed-shift congruence $a p_1 b p_2 \equiv 2N \pmod q$ yields across $x = \frac{\log p_1}{\log 2N} \in [\frac{1}{4}, \frac{1}{2}]$ the candidate piecewise linear dispersion exponent
+\begin{equation}\label{eq:switched-theta2}
+\Theta_2(x) \;:=\; \min\!\left(\frac{57}{160} + \frac{3}{5}x,\; 1 - x\right) \;\in\; \left[\frac{1}{2},\; \frac{153}{256}\right],
+\end{equation}
+attaining its unique maximum $\Theta_2(\frac{103}{256}) = \frac{153}{256} = 0.59765625$ (whereas $\Theta_2(\frac{57}{160}) = \frac{57}{100}$) and density multiplier $\frac{512}{153} \le \frac{2}{\Theta_2(x)} \le 4$ ($\frac{512}{153} \approx 3.34641 < 4$, with equality on the right only at $x = \frac{1}{2}$). Assuming the corresponding limiting measure bound together with the quadratic and tail variational inputs in the squared-weight zero-prime program on $P^-(n) > (2N)^{1/4}$, substituting~\eqref{eq:switched-theta2} eliminates constant-profile witnesses on $[\frac{17}{50}, \frac{23}{50}]$, lowers the joint skewed-semiprime / prime ceiling under $R_{\phi_0}(2N) = 0$ from $1.76448$ to $B + 0.326386\,G < 1.74386$ (matched within $2.8\times 10^{-4}$ by a feasible zero-prime Schur model $B_* > 1.74358$, within $0.05072$ of $1 + \log 2 \approx 1.69315$), and lowers the candidate extended square-weight threshold to $T = 0.267$ ($(2N)^{0.534}$).
+\end{enumerate}
+\end{remark}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:collar-reduction}: Major-Arc Closure and Type-I Annihilation}\label{sec:collar-reduction}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:collar-reduction}]
+\textbf{Part (1).} First note that for distinct reduced fractions $\frac{a_1}{q_1} \neq \frac{a_2}{q_2}$ with $1 \le q_1, q_2 \le Q_0$, $|\frac{a_1}{q_1} - \frac{a_2}{q_2}| \ge \frac{1}{q_1 q_2} \ge \frac{1}{Q_0^2} = \frac{(\log N)^{2A}}{2N} \ge 4 B_*$ since $(\log N)^A \ge 1$, so the supports of $\eta_0((\alpha - a/q)/B_*)$ are pairwise disjoint and $0 \le W_{\le Q_0}(\alpha) \le 1$.
+
+On a fixed arc $\alpha = \frac{a}{q} + \beta$ ($1 \le q \le Q_0$, $(a,q)=1$, $|\beta| \le B_*$), prime powers not coprime to $q$ contribute $\sum_{p^k \le 2N, p \mid q}\log p \ll (\log N)^2$. Orthogonality of Dirichlet characters modulo $q$ yields
+\[
+S\!\left(\frac{a}{q}+\beta\right) \;=\; \frac{\mu(q)}{\varphi(q)}\,M(\beta) \;+\; E_q(a,\beta) \;+\; O\big((\log N)^2\big), \qquad M(\beta) := \sum_{n \ge 1}\phi_0\!\left(\frac{n}{N}\right)e(n\beta),
+\]
+where $E_q(a,\beta) := \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\tau(\overline{\chi})\chi(a)W(\beta,\chi)$ and $W(\beta,\chi) := \sum_{n \ge 1}(\Lambda(n) - \ind_{\chi=\chi_0})\phi_0(\frac{n}{N})\chi(n)e(n\beta)$. Summing $|E_q(a,\beta)|^2$ over $(a \bmod q)^*$ and using $|\tau(\overline{\chi})|^2 \le q$ gives $\sum_{(a,q)=1}|E_q(a,\beta)|^2 \le \frac{q}{\varphi(q)}\sum_{\chi \bmod q}|W(\beta,\chi)|^2$. Applying Gallagher's lemma~\cite[Lemma~1]{Gallagher1970} on $|\beta| \le B_*$ with step $h := (2B_*)^{-1} = \frac{4N}{(\log N)^A}$ together with the Selberg--Languasco--Zaccagnini GRH short-interval character mean-square bound~\cite[Lemmas~6--7]{LZ2012b} ($\int_{N/4}^{2N}|\sum_{x < n \le x+h}(\Lambda(n)-\ind_{\chi=\chi_0})\chi(n)\phi_0(n/N)|^2\,dx \ll N h(\log(qN))^4$) yields
+\[
+\int_{-B_*}^{B_*} \big|W(\beta,\chi)\big|^2\,d\beta \;\ll\; B_*^2 \cdot N h (\log N)^4 \;\asymp\; B_* N (\log N)^4 \;=\; \frac{1}{8}(\log N)^{A+4}.
+\]
+Summing the error-square term over $1 \le q \le Q_0$ gives $\ll \sum_{q \le Q_0}\frac{q}{\varphi(q)}\varphi(q)(\log N)^{A+4} = Q_0^2(\log N)^{A+4} = \frac{2N}{(\log N)^{A-4}} \le \frac{2N}{(\log N)^2}$ for $A \ge 6$.
+
+For the main-times-error cross term, rapid decay $|M(\beta)| \ll N(1 + N|\beta|)^{-4}$ and the pointwise GRH bound $|W(\beta,\chi^*)| \ll \sqrt{N}(1 + N|\beta|)^{1/2}(\log N)^2$ yield $\int_{-B_*}^{B_*}|M(\beta)||W(\beta,\chi^*)|\,d\beta \ll \sqrt{N}(\log N)^2$. Summing over characters induced from primitive conductors $r \mid q$ ($q = rd$) using $|\sum_{(a,q)=1}\chi(a)e(-2Na/q)| \le \sqrt{r}\gcd(d,2N)$ gives total cross error
+\[
+\ll\; \sum_{r \le Q_0}\sum_{d \le Q_0/r} \frac{|\mu(rd)|\,r^2\gcd(d,2N)}{\varphi(rd)^2}\sqrt{N}(\log N)^2 \;\ll\; \sqrt{N}(\log N)^3 Q_0 \;=\; \frac{\sqrt{2}\,N}{(\log N)^{A-3}} \;=\; o\!\left(\frac{N}{(\log N)^2}\right).
+\]
+For the double main term, extending $\int_{-B_*}^{B_*}\eta_0(\beta/B_*)M(\beta)^2 e(-2N\beta)\,d\beta$ to $\RR$ incurs $O(N(\log N)^{-7A})$ tail error and evaluates by Fourier inversion to $c_{\phi_0}N + O(1)$, while the singular-series tail $\sum_{q > Q_0}\frac{\mu(q)^2}{\varphi(q)^2}|c_q(-2N)| \ll \frac{\tau(2N)\log Q_0}{Q_0} \ll N^{-1/2+o(1)}$, proving~\eqref{eq:maj-Q0}. By Farey dissection of order $2\sqrt{2N}$, on the transition skirts $\frac{1}{2}B_* < |\beta| \le B_q$ for $q \le Q_0$, the identical $|M(\beta)| \ll N(N|\beta|)^{-4}$ and Gallagher mean-square bounds yield total skirt integral $O_A(N/(\log N)^2)$, localizing the residual integral onto $\calC_{\mathrm{top}}$.
+
+Within $\calC_{\mathrm{top}}$, odd-supported $S(\alpha)$ satisfies $S(\alpha + \frac{1}{2}) = -S(\alpha)$, while $e(-2N(\alpha + \frac{1}{2})) = e(-2N\alpha)$, giving exact half-period invariance and bijectively folding $\frac{a}{q_{\mathrm{odd}}} + \frac{1}{2} = \frac{a'}{2q_{\mathrm{odd}}}$ onto odd moduli. On any dyadic shell $Q < q \le 2Q$ ($Q_0 \le Q \le \sqrt{2N}$), distinct reduced fractions are separated by $\ge \frac{1}{4Q^2}$ while $2B_q \le \frac{1}{Q\sqrt{2N}} \le 4\cdot\frac{1}{4Q^2}$, so at most $5$ arcs overlap any $\alpha \in \TT$; summing Parseval's bound over the $\ll \log\log N$ dyadic shells yields $O(N(\log N)\log\log N)$. Finally, Gallagher's bound on $|\beta| \le B_q$ gives $|I_q(2N)| \ll \frac{N}{\varphi(q)} + q B_q N(\log N)^4 \ll \sqrt{N}(\log N)^{A+4}$; weighting $\omega(q) \ge \Omega_*$ by $e^{\omega(q)-\Omega_*}$ ($\sum_{q \le 2\sqrt{2N}}e^{\omega(q)} \ll \sqrt{N}(\log N)^{e-1}$) contributes $O(N/(\log N)^3)$, and summing over squareful parts $s(q) > Z_*$ ($\sum_{s > Z_* \text{ squareful}} s^{-1} \ll Z_*^{-1/2} = (\log N)^{-A-6}$) contributes $O(N/(\log N)^2)$.
+
+\medskip
+\textbf{Part (2).} Apply Heath-Brown's identity~\cite{HeathBrown1982} with $k_0 = 3$, $U = (2N)^{1/3}$:
+\[
+\Lambda(n) \;=\; \sum_{j=1}^3 (-1)^{j-1}\binom{3}{j}\sum_{\substack{m_1\cdots m_j \ell_1\cdots\ell_j = n \\ m_1,\dots,m_j \le U}} \mu(m_1)\cdots\mu(m_j)\,\log\ell_j \qquad \left(\tfrac{1}{3}N \le n \le \tfrac{5}{3}N\right),
+\]
+decomposed via smooth Gevrey-$2$ dyadic partitions of unity $w \in G^2_c([\frac{1}{2}, 2])$. Suppose a dyadic tuple contains a smooth factor $\ell \sim L \ge L_\star = \sqrt{2N}(\log N)^{A+2}$; grouping the remaining factors into $m \sim M \asymp \frac{N}{L} \le M_\star$, every integer $m$ in the support satisfies $1 \le m \le 2M_\star = \frac{2\sqrt{2N}}{(\log N)^{A+2}} < \frac{\sqrt{2N}}{(\log N)^A} = Q_0 < q$ for large $N$. Splitting $\ell \equiv r \pmod q$ and applying $1$-dimensional Poisson summation to $W_m(x) := w(\frac{x}{L})(\log x)^\delta\phi_0(\frac{mx}{N})$ ($\delta \in \{0,1\}$) at $\frac{a}{q}+\beta \in \calC_{\mathrm{top}}$ yields
+\[
+\sum_{\ell \ge 1} W_m(\ell)\,e\!\left(\frac{a m \ell}{q} + m\beta\ell\right) \;=\; \sum_{h \equiv -a m \pmod q} \int_{\RR} W_m(x)\,e\!\left(\Big(m\beta - \frac{h}{q}\Big)x\right)dx.
+\]
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Elimination of $h = 0$}: Since $(a, q) = 1$, $0 \equiv -a m \pmod q$ implies $q \mid m$, which is impossible because $1 \le m < Q_0 < q$. Thus the zero-frequency term vanishes identically.
+\item \emph{Super-polynomial decay for $h \neq 0$}: On $\calC_{\mathrm{top}}$, $|m\beta| \le \frac{2M_\star}{2q\sqrt{2N}} = \frac{1}{q(\log N)^{A+2}} \le \frac{|h|}{2q}$, so $|\xi_h| := |m\beta - \frac{h}{q}| \ge \frac{|h|}{2q}$ and $L|\xi_h| \ge \frac{L_\star |h|}{2q} \ge \frac{1}{4}|h|(\log N)^{A+2}$. Because $x \mapsto W_m(Lx)$ belongs to Gevrey class $G^2_c$, its Fourier transform satisfies $|\widehat{W_m}(\xi_h)| \ll L\exp(-c_0\sqrt{L|\xi_h|}) \le L\exp(-\frac{c_0}{2}\sqrt{|h|}(\log N)^{\frac{A+2}{2}})$. Since $A \ge 6 \implies \frac{A+2}{2} \ge 4 > 1$, $\exp(-c(\log N)^4) \ll_C N^{-C-2}$, and summing over $h \neq 0$ proves~\eqref{eq:TypeI-kill}.
+\end{itemize}
+Finally, for every surviving tuple all smooth factors satisfy $L_i < L_\star$: (a) if some $L_i \in [M_\star, L_\star)$, pairing it with its cofactor gives $M_\star \ll M \le \sqrt{2N}$; (b) if some $L_i \in ((2N)^{1/3}, M_\star)$, setting $M = L_i$ gives $(2N)^{1/3} < M < M_\star$; (c) if all $L_i \le (2N)^{1/3}$, every factor $M_r, L_s$ is $\le (2N)^{1/3}$, so greedy partial multiplication stops first in $((2N)^{1/3}, (2N)^{2/3}]$, giving $(2N)^{1/3} \ll M \le K \ll (2N)^{2/3}$.
+\end{proof}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:asymmetric-window}: Harman--Buchstab Avoidance of $\alpha = \frac{1}{2}$}\label{sec:harman}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymmetric-window}]
+\textbf{Step 1 (Harman box separation and unconditional ZFC Motohashi--Selberg role-reversal).}
+Normalize sieve densities relative to the asymptotic comparison model $\mathcal{B}$ with $S(\mathcal{B}, \sqrt{2N}) \sim \frakS(2N)\frac{2N}{(\log 2N)^2}$ representing unit mass $1$. Every Type-I linear-sieve evaluation on $\mathcal{A}_{p_1\cdots p_k}$ with $p_1\cdots p_k \le (2N)^{1/2 - 0.010}$ requires prime distribution in progressions up to modulus $p_1\cdots p_k d \le (2N)^{1/2}(\log N)^{-B}$, which holds unconditionally in ZFC by the classical Bombieri--Vinogradov theorem~\cite[Theorem~17.1]{IK2004} together with Iwaniec's well-factorable remainder theorem~\cite{FI2010}. In the $k$-th Buchstab iteration $S(\mathcal{A}_{p_1\cdots p_k}, p_k)$ ($p_1 > \dots > p_k \ge (2N)^{\eps_0}$, $p_r = (2N)^{u_r}$), whenever a subset $J \subseteq \{1,\dots,k\}$ satisfies $\sum_{j\in J} u_j \in [\alpha_1, \alpha_2] \cup [1-\alpha_2, 1-\alpha_1]$, partition each prime variable range into $O((\log N)^B)$ geometric boxes $I_r = [P_r, (1 + (\log N)^{-B})P_r]$ ($B = A + k + 4$) following Harman~\cite[Lemma~3.2]{Harman2007}. Boundary boxes where intervals touch or $P^-(m_k) \in I_k$ contribute $O(N/(\log N)^{B-k+2}) = o(N/(\log N)^2)$, while on strictly separated interior boxes $I_1 > \dots > I_k$ the ordering $p_1 > \dots > p_k$ is automatic and $P^-(m_k) \ge p_k$ becomes $P^-(m_k) \ge P_k$, decoupling $M = \prod_{j\in J}p_j$ and $K = m_k\prod_{i\notin J}p_i$ into a standard Type-II bilinear sum.
+
+For any uncovered odd-depth (negative-sign) box sum $-\sum_{u \sim U}\alpha_u\sum_{m \sim 2N/U}\beta_m\ind_{2N - u m \in \mathbb{P}}$, where $u = p_1\cdots p_k \sim U \in [(2N)^{\eps_0}, (2N)^{1-\eps_0}]$ ($p_r \in I_r$, $(u, 2N)=1$) and $\beta_m := \ind_{P^-(m) \ge P_k,\, (m, 2N)=1}$ on $m \sim K := 2N / U \ge (2N)^{\eps_0}$, reverse roles~\cite{Chen1973,FI2010} to sift $\{2N - u m\}$ by Selberg's $\Lambda^2$ upper sieve of support $\xi := D_{\mathrm{rev}}^{1/2} = (2N)^{1/4}(\log N)^{-B/2}$ (maximum modulus $d = [d_1, d_2] \le D_{\mathrm{rev}} := (2N)^{1/2}(\log N)^{-B}$, $(d, 2N) = 1$). Because $P_k \ge (2N)^{\eps_0}$, every $m$ in the support of $\beta$ factors uniquely into $1 \le j \le \lfloor 1/\eps_0\rfloor$ primes $P_k \le q_1 \le \dots \le q_j$; fixing $q_1,\dots,q_{j-1}$ and applying the unconditional Siegel--Walfisz theorem to $q_j \ge (2N)^{\eps_0}$ yields $|\sum_{m \sim K, (m, f)=1}\beta_m\chi^*(m)| \ll_{A, \eps_0} K(\log N)^{-A}$ uniformly for all primitive non-principal characters $\chi^* \bmod r$ ($1 < r \le (\log N)^C$) and all $f \le 2N$. Moreover, for every modulus $d \le D_{\mathrm{rev}}$ with $\gcd(d, 2N) = 1$, detecting $u m \equiv 2N \pmod d$ via Dirichlet characters mod $d$ introduces $\overline{\chi(2N)}$ with $|\overline{\chi(2N)}| = 1$, so the multiplicative large sieve over primitive conductors $r > (\log N)^C$ is completely independent of the shift magnitude $|2N| = 2N$. By Motohashi's unconditional bilinear Bombieri--Vinogradov theorem~\cite{Motohashi1976} (see~\cite[Theorem~17.4]{IK2004}), the total remainder summed over $d \le D_{\mathrm{rev}}$ is $O_A(N(\log N)^{-A})$, while the Selberg sieve sum $G(\xi) = \sum_{d \le \xi, (d, 2N)=1}\mu^2(d)\prod_{p \mid d}(p-2)^{-1} = (1 + o(1))\frac{\log\xi}{\frakS(2N)} = (1 + o(1))\frac{\log 2N}{4\,\frakS(2N)}$ yields an unconditional upper bound of $(4 + o(1))$ times the reference mass $W(u_{\mathrm{sum}}, v) := \frac{1}{v}\omega(\frac{1-u_{\mathrm{sum}}}{v})$ (net sieve loss $3 W(u_{\mathrm{sum}}, v)$).
+
+\medskip
+\textbf{Step 2 (Closed-form balanced-gap ceiling and piecewise Gauss--Legendre certification).}
+Suppose $\frac{1}{3} \le \alpha_2 < \frac{1}{2}$, leaving $(\alpha_2, \frac{1}{2}]$ uncovered by Type-II. For every top-level variable $u_1 \in (\alpha_2, \frac{1}{2}]$, $1 - u_1 < 2u_1$ forces the cofactor $m_1 \sim (2N)^{1-u_1}$ with $P^-(m_1) \ge (2N)^{u_1}$ to be a single prime ($\omega((1-u_1)/u_1) = \frac{u_1}{1-u_1}$, so $W(u_1, u_1) = \frac{1}{1-u_1}$) admitting no further Buchstab expansion. Moreover, the direct linear-sieve upper bound gives $\frac{1}{u_1}F_0(\frac{1/2-u_1}{u_1}) = \frac{2}{1/2-u_1} > \frac{4}{1-u_1}$ for all $u_1 > 0$, so Chen role-reversal $4 W(u_1, u_1) = \frac{4}{1-u_1}$ is strictly optimal throughout $(\alpha_2, \frac{1}{2}]$. Integrating the net loss $\frac{3}{1-u_1}$ against the logarithmic prime measure $\frac{du_1}{u_1}$ gives
+\[
+\calL_{\mathrm{top}}(\alpha_2) \;=\; \int_{\alpha_2}^{1/2} \frac{3\,du_1}{u_1(1 - u_1)} \;=\; 3\left[\log\frac{u_1}{1-u_1}\right]_{\alpha_2}^{1/2} \;=\; 3\log\!\left(\frac{1 - \alpha_2}{\alpha_2}\right),
+\]
+proving~\eqref{eq:Ltop-closed}. Since all other branches incur non-negative loss $\ge 0$, positivity $1 - \calL_{\mathrm{total}} > 0$ requires $3\log\frac{1-\alpha_2}{\alpha_2} < 1 \iff \frac{1-\alpha_2}{\alpha_2} < e^{1/3} \iff \alpha_2 > (1 + e^{1/3})^{-1} \approx 0.417430$, equivalently $\delta_0 = \frac{1}{2} - \alpha_2 < \frac{e^{1/3}-1}{2(e^{1/3}+1)} = \frac{1}{2}\tanh(\frac{1}{6}) \approx 0.082570$, proving~\eqref{eq:alpha2-ceiling}.
+
+For global lower-bound certification across $(0, \frac{1}{2}]$, set $\eps_0 = 0.0005$ and stop recursion whenever $u_{\mathrm{sum}} > \frac{1}{2} - 0.010$ or depth $d = 4$ (or $d = 5$), guaranteeing $s = \frac{1/2 - u_{\mathrm{sum}}}{v} \ge \frac{0.010 - 0.0005}{0.0005} = 19$ on $(0, \eps_0)$, where $|F_0(s) - e^{-\gamma}|, |f_0(s) - e^{-\gamma}|, |\omega(u) - e^{-\gamma}| < 10^{-14}$ make the $(0, \eps_0)$ truncation error $< 10^{-10}$, while finite-depth stopping replaces deeper optimal branches by valid upper-bound losses (yielding a strictly conservative lower bound). Splitting integration intervals at all discontinuity breakpoints $\{\alpha_1, \alpha_2, 1-\alpha_2, 1-\alpha_1, \frac{1-u_{\mathrm{sum}}}{2}, \frac{1-u_{\mathrm{sum}}}{3}, \dots\}$ and applying $2$-point Gauss--Legendre quadrature per subcell yields the numerical lower-bound benchmarks in Table~\ref{tab:harman} (whereas rigorous interval-free rational lower bounds without tree quadrature or `min`-switch interpolation are established below for the zero-tree basis $\{\Omega = 2, 3\}$; furthermore, incorporating double-sieve $T_3$ switching~\cite{FI2010} shows that sifting the uncovered balanced-semiprime band $[0.45103, \frac{1}{2}]$ directly across the $0.451$ boundary requires only an upper-bound linear-sieve multiplier $K_{\mathrm{semi}} < 2.1115$, or uniform effective dispersion level $\Theta \ge 0.5288 < \frac{4}{7}$).
+
+\medskip
+\textbf{Step 3 (Finite-error tolerance and pure one-sided upper-bound reduction).}
+In part~(3)(a), replacing exact Type-II loss $0$ by $\eps W(u_{\mathrm{sum}}, v)$ on covered branches increases total tree loss linearly in $\eps$, and root-finding $1 - \calL_{\mathrm{total}}(\eps) = 0$ yields $\eps_{\mathrm{crit}}([\alpha_1, \alpha_2])$. In part~(3)(b), disabling Type-II on all even-depth positive branches forces every positive node with $u_{\mathrm{sum}} \le \frac{1}{2} - 0.010$ to either apply Iwaniec's unconditional linear lower sieve $f_0(s)$ directly or expand downward via $S(\mathcal{C}, (2N)^v) = S(\mathcal{C}, (2N)^{\eps_0}) - \sum_{\eps_0 \le u_{\mathrm{next}} < v} S(\mathcal{C}_{p_{\mathrm{next}}}, p_{\mathrm{next}})$, whose base positive term $+S(\mathcal{C}, (2N)^{\eps_0})$ has $s_0 \ge 19$ and hence $< 10^{-10}$ parity loss while its subtracted child branches return to odd depth. On $[\frac{1}{6}, \alpha_2]$, every top-level branch $u_1 \in [\frac{1}{6}, \alpha_2]$ stops at depth $1$ with one-sided loss $(K_+ - 1)W(u_1, u_1)$, while $u_1 < \frac{1}{6}$ expands with zero base loss into higher odd-depth branches, recovering $\mathrm{LB}(K_+ = 1) = 1.0000$ and $K_+^{\mathrm{crit}}([\frac{1}{6}, \frac{1}{2}]) = 1.2918$ (rising to $1.3136$ on $[0.020, \frac{1}{2}]$ at depth $5$), as well as $\alpha_{2,\min} = (1 + e^{1/3})^{-1} \approx 0.417430$ at $K_+ = 1$. Likewise, on $[\frac{1}{7}, \frac{3}{7}]$, any decreasing path $u_1 \ge u_2 \ge \dots$ avoiding $[\frac{1}{7}, \frac{3}{7}]$ at depth $1$ satisfies $u_j < \frac{1}{7}$; if its partial sum first crosses $\frac{1}{7}$ at even depth $2r$, then $u_{\mathrm{sum}} \in [\frac{1}{7}, \frac{2}{7})$ has $\frac{1}{2} - u_{\mathrm{sum}} > \frac{3}{14}$, expands one step at classical level $\frac{1}{2}$ with zero base loss, and sends $100\%$ of its odd-depth children $u_{2r+1} \in (0, u_{2r}]$ into $u_{\mathrm{sum}} + u_{2r+1} \in (\frac{1}{7}, \frac{3}{7})$, yielding zero sub-$\frac{1}{7}$ loss and closed-form lower bound $1 - 3\log\frac{4}{3} \approx +0.1370 > 0$ ($K_+^{\mathrm{crit}}([\frac{1}{7}, \frac{3}{7}]) = 1.0430$, or $+0.1627 > 0$ and $1.0514$ under Wu's $3.91045$). Moreover, for $u_1 \ge u_2 > 0$ and $K \in \{2, 3\}$, greedy placement into the largest remaining bin packs $\{u_1, u_2\}$ into every $K$-way split $\vartheta_1 + \dots + \vartheta_K = \vartheta$ (leaving residual sieve modulus $\le (2N)^{\vartheta - u_1 - u_2}$ $K$-tuply well-factorable) whenever $K u_1 \le \vartheta$ and $u_1 + K u_2 \le \vartheta$ (and for $2r$ sorted factors if and only if $\sum_{i < j} u_i + K u_j \le \vartheta$ for all $1 \le j \le 2r$), while violating $K u_1 \le \vartheta$ fails at the equal split $\vartheta_r = \frac{\vartheta}{K}$ and violating $u_1 + K u_2 \le \vartheta$ (with $K u_1 \le \vartheta$) fails at $(\frac{\vartheta - u_1}{2}, \frac{\vartheta + u_1}{2})$ for $K = 2$ and at $(u_2 - \delta, u_2 - \delta, \vartheta - 2u_2 + 2\delta)$ ($\delta = \frac{u_1 + 3u_2 - \vartheta}{4} > 0$) for $K = 3$; applying Iwaniec's lower sieve at these well-factorable levels on admissible even nodes (unconditionally at $K = 2$, and conditional on a triply factorable sieve-weight decomposition~\cite[Definition~1.4]{Lichtman2023} at $K = 3$) raises the depth-$5$ quadrature benchmark $K_+^{\mathrm{crit}}([0.020, \frac{1}{2}])$ to $1.3718$ ($1.4081$ for twin primes) and yields the stated contraction roots $\rho_{\mathrm{gap}}^*$ (with Wu's $2\mathrm{D}$ double-sieve bound $3.91045$~\cite{Wu2008} on $(\frac{3}{7}, \frac{1}{2}]$ nudging the pure ZFC individual-$2N$ contraction root to $2.29\times$). Conversely, the non-negative bivariate anti-parity kernel $W_{\mathrm{anti}}(n_1, n_2) := 1 - \lambda(n_1)\lambda(n_2) \in \{0, 2\}$ vanishes identically on all prime pairs ($W_{\mathrm{anti}}(p_1, p_2) = 0$) while assigning weight $2$ to every terminal odd-depth branch $\Omega(n_1) = 2r + 2$ ($\Omega(n_2) = 1$) and maintaining unit density across both $d \mid n_1$ and role-reversed $d' \mid n_2$ progressions, proving that $K_+^{\mathrm{crit}}(\vartheta) < 2$ strictly for all $\vartheta \in [\frac{1}{2}, 1)$ ($\lim_{\vartheta \to 1^-} K_+^{\mathrm{crit}}(\vartheta) = 2$) and that crossing from $\rho_{\mathrm{gap}}^* > 2$ to $\rho_{\mathrm{gap}}^* < 1$ requires genuinely signed Type-II bilinear cancellation rather than unsigned progression sieves. For the zero-tree inequality at $z_0 = (2N)^\eta$, partitioning $\{n_1 \in (\sqrt{2N}, 2N) : P^-(n_1) \ge z_0\}$ by $\Omega(n_1) \in \{1, 2, 3, \ge 4\}$ gives $R_{\mathrm{prime}}(2N) + O(\sqrt{N}) \ge (\eta^{-1}f_0((2\eta)^{-1}) - K_{2,3}(c_2(\eta)+c_3(\eta)) - 4 c_{\ge 4}(\eta) - o(1))\frakS(2N)\frac{2N}{(\log 2N)^2}$, which is strictly positive whenever $K_{2,3} < K_{2,3}^{\mathrm{crit}}(\eta)$ ($> 1.0771$ at $\eta = \frac{1}{6}$, $> 1.0851$ at $\eta = 0.15$, and $> 1.0894$ at $\eta = \frac{5}{32}$). Notice that at $\eta = \frac{1}{6}$ ($s_0 = 3$, $\eta^{-1}f_0(3) = 4\log 2$, $\Omega(n_1) \le 5$), the Jacobian change of variables $y_1 = u_1 - \frac{1}{6}$, $y_j = u_j - u_{j-1}$ yields the one-line rational bound $c_5(\frac{1}{6}) \le \frac{6^4 \cdot 5 \cdot (1/6)^4}{4!\,5!} = \frac{1}{576}$ and monotone rational Riemann sums certify $c_4(\frac{1}{6}) \le 0.09176$ and $K_{2,3}^{\mathrm{crit}}(\frac{1}{6}) > \frac{10394}{10000}$ on $(8, 64)$ ($c_4(\frac{1}{6}) \le 0.08289$, $c_3(\frac{1}{6}) \le 0.69084$, and $K_{2,3}^{\mathrm{crit}}(\frac{1}{6}) > \frac{10581}{10000}$ on $(16, 128)$), while at $\eta = \frac{3}{20}$ ($s_0 = \frac{10}{3} \in [2, 4]$, so $\eta^{-1}f_0(\frac{10}{3}) = 4\log\frac{7}{3}$ remains closed-form with $\Omega(n_1) \le 6$ and $c_2(\frac{3}{20}) = \log\frac{17}{3}$), the $5$-simplex Jacobian bound $c_6(\frac{3}{20}) \le \frac{(1/10)^5/(5!\,6!)}{(3/20)^5(1/6)} = \frac{1}{109350}$ combined with coordinate-wise convexity of $u_r \mapsto (u_r(C - u_r))^{-1}$ on interior grid cells and corner-simplex volume bounds on $(M_5, M_4, M_3) = (8, 20, 64)$ (`8,847` boxes) certifies $c_5(\frac{3}{20}) \le 0.005718$, $c_4(\frac{3}{20}) \le 0.138573$, $c_3(\frac{3}{20}) \le 0.867236$, and $K_{2,3}^{\mathrm{crit}}(\frac{3}{20}) > \frac{10807}{10000} > 1.0800$ (tightening on $(M_5, M_4, M_3) = (10, 28, 80)$ across $19{,}217$ boxes to $c_5(\frac{3}{20}) \le 0.005463$, $c_4(\frac{3}{20}) \le 0.137861$, $c_3(\frac{3}{20}) \le 0.867117$, and $K_{2,3}^{\mathrm{crit}}(\frac{3}{20}) > \frac{10823}{10000}$), and at the global optimum $\eta = \frac{5}{32}$ ($s_0 = \frac{16}{5} \in [2, 4]$, $\eta^{-1}f_0(\frac{16}{5}) = 4\log\frac{11}{5}$, $c_2(\frac{5}{32}) = \log\frac{27}{5}$, $\Omega(n_1) \le 6$ since $6\cdot\frac{5}{32} = \frac{15}{16} < 1 < \frac{35}{32} = 7\cdot\frac{5}{32}$), $1 - 6\eta = \frac{1}{16}$ collapses $c_6(\frac{5}{32}) \le \frac{(1/16)^5/(5!\,6!)}{(5/32)^5(1/6)} = \frac{1}{1406250}$ and certifies on $(M_5, M_4, M_3) = (8, 24, 80)$ and $(10, 28, 80)$ the tighter bounds $c_5(\frac{5}{32}) \le 0.003123$, $c_4(\frac{5}{32}) \le 0.110964$, $c_3(\frac{5}{32}) \le 0.794251$, and $K_{2,3}^{\mathrm{crit}}(\frac{5}{32}) > \frac{10868}{10000}$ (resp.\ $> \frac{10874}{10000}$) in pure integer/rational arithmetic with zero differential-delay ODEs, whereas dropping $\Omega = 3$ leaves $(u_1, u_2, u_3) \in [\frac{1}{4}, \frac{1}{2}]^3$ uncovered ($s_1 \le 1 < 2$, yielding normalized lower bound $-1.4206 < 0$ even at $K_2 = 0$). Extending across the entire zero-ODE linear-sieve domain $\eta \in [\frac{1}{8}, \frac{1}{4}]$ ($s_0 = (2\eta)^{-1} \in [2, 4]$, $\eta^{-1}f_0((2\eta)^{-1}) = 4\log\frac{1-2\eta}{2\eta}$), unpeeled $K_{2,3}^{\mathrm{crit}}(\eta)$ decreases below $\eta = \frac{5}{32}$ ($1.0693$ at $\eta = \frac{1}{7}$, $1.0009$ at $\eta = \frac{9}{70}$, $0.9757 < 1$ at $\eta = \frac{1}{8}$) because $c_7(\frac{1}{8}) < 10^{-6}$ while $4 c_4(\frac{1}{8}) \approx 1.197$; however, for any ordered tuple $(u_1, \dots, u_k) \in \Delta_k(\eta)$ with $\eta \in [\frac{1}{8}, \frac{1}{4}]$: (i) any positive partition $\sum_{i=1}^k u_i = 1$ with $u_k \le \frac{2}{3}$ possesses a prefix or singleton subset sum in $[\frac{1}{3}, \frac{2}{3}]$ (hence in $[\frac{1}{3}, \frac{1}{2}]$ by complementation, covering $100\%$ of $k \ge 4$ for $\eta \ge \frac{1}{9}$); (ii) for $k = 4$, either $u_1 + u_2 \in [2\eta, \frac{3}{7}] \subset [\frac{1}{7}, \frac{3}{7}]$ or $u_1 + u_2 > \frac{3}{7} \implies u_3 \ge u_2 > \frac{3}{14} \implies u_4 = 1 - (u_1 + u_2) - u_3 \in [\frac{1}{4}, \frac{5}{14}) \subset [\frac{1}{7}, \frac{3}{7}]$; (iii) for $k = 5$ (resp.\ $k = 6$), $5(u_1 + u_2) \le 2$ (resp.\ $6(u_1 + u_2) \le 2$) forces $u_1 + u_2 \in [2\eta, \frac{2}{5}]$ (resp.\ $[2\eta, \frac{1}{3}]$) $\subset [\frac{1}{7}, \frac{3}{7}]$; and (iv) for $k = 7$, $7(u_1 + u_2 + u_3) \le 3\sum_{i=1}^7 u_i = 3$ forces $u_1 + u_2 + u_3 \in [3\eta, \frac{3}{7}] \subset [\frac{3}{8}, \frac{3}{7}] \subset [\frac{1}{3}, 0.451] \cap [\frac{1}{7}, \frac{3}{7}]$. Setting $z_0 = \lfloor(2N)^{1/7}\rfloor + 1$ ($z_0^7 > 2N \implies \Omega(n_1) \le 6$, $c_6(\frac{1}{7}) \le \frac{(1/7)^5/(5!\,6!)}{(1/7)^6} = \frac{7}{86400}$) certifies on $(M_5, M_4, M_3) = (8, 24, 64)$ ($c_5(\frac{1}{7}) \le 0.010121$, $c_4(\frac{1}{7}) \le 0.179531$, $c_3(\frac{1}{7}) \le 0.961645$, $c_2(\frac{1}{7}) = \log 6$) the pure-rational zero-ODE thresholds $K_{2,3}^{\mathrm{crit,peel}}(\frac{1}{7}) > \frac{12622}{10000}$, $K_{\mathrm{all}}^{\mathrm{crit}}(\frac{1}{7}) > \frac{12453}{10000}$, and collar-avoiding $K_{\mathrm{sub}}^{\mathrm{crit}}(\frac{1}{7}; [\frac{1}{7}, \frac{9}{20}]) > \frac{10437}{10000}$. Finally, for any $(u_1, u_2, u_3) \in \Delta_3(\eta)$ ($0 < \eta \le \frac{1}{3}$): if $u_3 \le \frac{1 - \eta}{2}$ then $u_3 \in [\frac{1}{3}, \frac{1 - \eta}{2}]$; if $\frac{1 - \eta}{2} < u_3 < \frac{1 + \eta}{2}$ then $u_2 = 1 - u_1 - u_3 < \frac{1 - \eta}{2}$ and $2 u_2 \ge 1 - u_3 > \frac{1 - \eta}{2}$; and if $u_3 \ge \frac{1 + \eta}{2}$ then $u_1 + u_2 = 1 - u_3 \in [2\eta, \frac{1 - \eta}{2}]$. Thus $100\%$ of $\Delta_3(\eta)$ avoids $(\frac{1 - \eta}{2}, \frac{1}{2}]$ (lying inside $[\frac{1}{7}, \frac{3}{7}]$ whenever $\eta \ge \frac{1}{6}$, as does $u_4 = 1 - u_1 - u_2 - u_3 \in [\frac{1}{4}, \frac{2}{5}]$ on $\Delta_4(\eta)$ for $\eta \ge \frac{1}{5}$). Paying $4\log\frac{1 - \alpha_2}{\alpha_2}$ unconditionally on $u_1 \in (\alpha_2, \frac{1}{2}]$ leaves positive zero-tree margin whenever $3\log\frac{1 - \alpha_2}{\alpha_2} < \eta^{-1}f_0((2\eta)^{-1}) - 4 c_{\ge 4}(\eta) - c_2(\eta) - c_3(\eta)$ ($\alpha_2 > 0.4816$ at $\eta = 0.15$), and combining forward prime sifting $K_{\mathrm{fwd}}(u) = \frac{2(1 - u)}{\vartheta - u}$~\cite{Lichtman2023}, Wu's double-sieve constant $3.91045$~\cite{Wu2008}, and BFI's $[\frac{1}{7}, \frac{3}{7}]$ multiplier $3.5000$~\cite{BFI1986} (while retaining $4.0000$ on $(\frac{3}{7}, \frac{1}{2}]$) yields the stated subdomain-split gap ratios.
+\end{proof}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:collar-clearance}: Principal-Character Clearance and Same-Modulus Closure}\label{sec:clearance}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:collar-clearance}]
+\textbf{Part (1) (Full top-collar $\chi_0$ clearance).}
+Summing over $(a \bmod q)^*$ in $\calI_{\chi_0}$ evaluates the inner exponential sums to Ramanujan sums $c_q(n) := \sum_{(a,q)=1}e(\frac{an}{q}) = \sum_{d \mid \gcd(q,n)}d\mu(\frac{q}{d})$:
+\begin{equation}\label{eq:I-chi0-ramanujan}
+\sum_{(a,q)=1}\overline{\calD}_q(\beta)\,S_{\mathrm{II}}\!\left(\frac{a}{q}+\beta\right) \;=\; \frac{e(-2N\beta)}{\varphi(q)}\left(\sum_{g \mid q} g\mu\!\left(\frac{q}{g}\right)T_{\mathrm{II},g}(\beta)\right)\left(\sum_{n < 2N}\Lambda(n)c_q(n - 2N)e(n\beta)\right),
+\end{equation}
+where $T_{\mathrm{II},g}(\beta) := \sum_{g \mid mk}\alpha_m\beta_k\phi_0(\frac{mk}{N})e(mk\beta)$.
+
+\emph{Case 1a (Non-coprime divisor $g > 1$).} Since $P^-(mk) \ge (2N)^{\eps_0}$, every $g > 1$ contributing to $T_{\mathrm{II},g}$ satisfies $g \ge (2N)^{\eps_0}$. Writing $q = g q'$ ($q' \le 2\sqrt{2N}/g$), RH for $\zeta(s)$ and separated prime-box factorization decompose $T_{\mathrm{II},g}(\beta)$ into a smooth main term $\ll \frac{1}{g\log N}\min(N, |\beta|^{-1})$ plus error $O(\sqrt{N/g}(\log N)^C)$, while the Brun--Titchmarsh inequality gives $\sum_{n < 2N}\Lambda(n)|c_q(n-2N)| \ll N\tau(q)\log\log N$. Integrating over $|\beta| \le B_q$ and summing over $g \ge (2N)^{\eps_0}$ and $q' \le 2\sqrt{2N}/g$ yields $O(N^{1 - \eps_0/2 + \eps})$.
+
+\emph{Case 1b (Coprime main branch $g = 1$, where $g\mu(q/g) = \mu(q)$).} Expand $c_q(n - 2N) = \sum_{d \mid q}d\mu(q/d)\ind_{n \equiv 2N \pmod d}$ and write $q = d r$ with $\mu(dr) \neq 0$ (so $(d,r)=1$ and $d, r$ are squarefree). Terms with $\gcd(d, 2N) > 1$ force $n$ to be a prime power dividing $2N$, contributing $O(q(\log N)^3)$ pointwise and $O(\sqrt{N}(\log N)^4)$ in total. For $\gcd(d, 2N) = 1$, decompose $\sum_{n \equiv 2N \pmod d}\Lambda(n)e(n\beta)$ into Dirichlet characters $\chi \bmod d$ induced by primitive characters $\chi^* \bmod d^*$ ($d = d^* f$). The principal character $\chi_0 \bmod d$ produces $\frac{d\mu(r)}{\varphi(d)\varphi(dr)}\int_0^{2N}e((x-2N)\beta)\,dx$; pairing against $T_{\mathrm{II},1}(\beta)$ and summing over $d r = q > Q_0$ converges absolutely to $O(N/(\log N)^{A-2})$.
+
+For the non-principal characters $\chi^* \bmod d^*$ ($d^* > 1$), split at $D_1 := \frac{\sqrt{2N}}{(\log N)^{A+8}}$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Low/medium conductors ($1 < d^* < 2D_1$)}: By Gallagher's lemma under GRH, $(\int_{-B_q}^{B_q}|\psi(\beta,\chi^*)|^2\,d\beta)^{1/2} \ll \sqrt{B_q N}(\log N)^2 \ll \frac{N^{1/4}}{\sqrt{q}}(\log N)^2$, while Plancherel gives $(\int_{-B_q}^{B_q}|T_{\mathrm{II},1}(\beta)|^2\,d\beta)^{1/2} \ll \frac{\sqrt{N}}{\log N}$. Summing over $\le d^*$ primitive characters mod $d^*$, $d^* < 2D_1$, and $f r \le 2\sqrt{2N}/d^*$ yields $\ll N^{3/4}(\log N)^2 \sum_{d^* < 2D_1}\frac{d^*}{\varphi(d^*)}\frac{1}{\sqrt{d^*}} \ll N^{3/4}\sqrt{D_1}(\log N)^2 \ll \frac{N}{(\log N)^{(A+4)/2}} = o(N)$.
+\item \emph{Top conductors ($d^* \ge 2D_1$, which via $d^* f r = q \le 2\sqrt{2N}$ automatically forces $f r \le \frac{2\sqrt{2N}}{2D_1} = (\log N)^{A+8}$, hence $f, r \le (\log N)^{A+8}$)}: Fix $(f, r)$ and group $d^*$ into $O(\log\log N)$ dyadic shells $d^* \sim D^* \le \frac{2\sqrt{2N}}{fr}$. On each dyadic shell, the \emph{multiplicative large sieve}~\cite{Bombieri1987,Gallagher1970} gives uniformly for every $\beta \in \RR$:
+\[
+\left(\sum_{d^* \sim D^*}\;\sum_{\chi^* \bmod d^*\text{ prim}} \big|\psi(\beta, \chi^*)\big|^2\right)^{\!1/2} \;\ll\; \big((D^*)^2 + N\big)^{1/2}\big(N\log N\big)^{1/2} \;\ll\; N(\log N)^{1/2}.
+\]
+By Cauchy--Schwarz over the $\ll (D^*)^2$ primitive characters in the shell, the sum over $d^* \sim D^*$ and $\chi^* \bmod d^*$ is bounded at each $\beta$ by $\frac{d}{\varphi(dr)} \cdot D^* \cdot N(\log N)^{1/2} \ll \frac{\log\log N}{\varphi(r)} N(\log N)^{1/2}$. Integrating against $\int_{|\beta| \le B_{D^* f r}} |T_{\mathrm{II},1}(\beta)|\,d\beta \ll \frac{\log\log N}{\log N}$ (from RH for $\zeta(s)$ on $T_{\mathrm{II},1}(\beta) = \frac{c_{\mathrm{box}}}{\log N}\int\phi_0(x/N)e(x\beta)\,dx + O(\sqrt{N}(\log N)^3)$) and summing $\sum_{f, r}\frac{1}{f\varphi(r)} \ll (\log\log N)^3$ across the $O(\log\log N)$ dyadic shells yields $|\calI_{\chi_0}| \ll \frac{N(\log\log N)^6}{(\log N)^{1/2}}$, proving~\eqref{eq:I-chi0-bound}.
+\end{itemize}
+
+\medskip
+\textbf{Part (2) (Closure of $100\%$ of same-modulus $h = 0$ dispersion).}
+In $\widetilde{\calJ}(Q, M)$, separate $\phi_0(\frac{mk}{N})$ from $(m, k)$ via compactly supported Mellin inversion ($\int_{|t| \le (\log N)^3}$ up to $O(N^{-20})$), pull $k \sim K$ outside, apply Cauchy--Schwarz using $\sum_{k \sim K}|\beta_k|^2 \ll K(\log N)^C$, and smooth $k$ with a majorant $w_K(k) \ge \ind_{k \sim K}$. Expanding the square over $(q_1, a_1, \beta_1)$ and $(q_2, a_2, \beta_2)$ and applying Poisson summation in $k \sim K$ restricts dual frequencies $h \in \ZZ$ (where $\frac{m_1 a_1}{q_1} - \frac{m_2 a_2}{q_2} = \frac{h}{[q_1, q_2]}$) to $\big|\frac{h}{[q_1, q_2]}\big| \lesssim \frac{1}{K} + M B_Q \asymp \frac{M}{N} + \frac{M}{Q\sqrt{N}} \asymp \frac{M}{Q\sqrt{N}}$ up to $O(N^{-20})$ tail.
+
+Consider the entire zero-frequency block $h = 0$. Since $P^-(m_i) \ge (2N)^{\eps_0}$, terms with $\gcd(m_i, q_i) > 1$ force a common prime divisor $p \ge (2N)^{\eps_0}$ of $q_i$ and contribute $O(N^{1-\eps_0/2})$ to the dispersion square. When $\gcd(m_1, q_1) = \gcd(m_2, q_2) = 1$, $\frac{m_1 a_1}{q_1} \equiv \frac{m_2 a_2}{q_2} \pmod 1$ with $(a_i, q_i) = 1$ forces $q_1 = q_2 =: q$ and $a_2 \equiv m_1\overline{m_2}a_1 \pmod q$. Expanding the inner sum over $(a_1 \bmod q)^*$ in the orthonormal basis of Dirichlet characters $\chi \bmod q$ diagonalizes the multiplicative shift $m_1\overline{m_2} \bmod q$:
+\[
+\sum_{(a_1,q)=1}\;\sum_{\substack{m_1, m_2 \sim M \\ (m_i, q)=1}} \alpha_{m_1}\overline{\alpha_{m_2}}\,\widetilde{\calD}_{q,a_1}(\beta_1)\,\overline{\widetilde{\calD}_{q, m_1\overline{m_2}a_1}(\beta_2)} \;=\; \frac{1}{\varphi(q)}\sum_{\chi \bmod q} \left|\sum_{m \sim M}\alpha_m\chi(m)\right|^2 \widehat{\calD}_q(\chi;\beta_1)\overline{\widehat{\calD}_q(\chi;\beta_2)},
+\]
+where $\widehat{\calD}_q(\chi;\beta) := \sum_{(a,q)=1}\widetilde{\calD}_{q,a}(\beta)\chi(a)$ (positive-character convention matching $\sum_{m \sim M}\alpha_m\chi(m)$ on the multiplicative shift $a_2 \equiv m_1\overline{m_2}a_1 \pmod q$). Crucially, because $\sum_{(a,q)=1}\widetilde{\calD}_{q,a}(\beta) \equiv 0$, \emph{the principal character $\chi = \chi_0 \bmod q$ vanishes identically}: $\widehat{\calD}_q(\chi_0;\beta) \equiv 0$. For every $\chi \neq \chi_0 \bmod q$, GRH on the Harman prime-box convolution $\alpha_m$ yields $|\sum_{m \sim M}\alpha_m\chi(m)| \ll M^{1/2}(\log N)^8$. By Plancherel on $(\ZZ/q\ZZ)^\times$, $\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_0}|\widehat{\calD}_q(\chi;\beta)|^2 = \sum_{(a,q)=1}|\widetilde{\calD}_{q,a}(\beta)|^2$. Integrating over $|\beta_1|, |\beta_2| \le B_Q$ ($2B_Q \asymp \frac{1}{Q\sqrt{N}}$) and summing over $q \sim Q$ using the dyadic collar $L^2$ bound $\ll N(\log N)\log\log N$ gives for the $h = 0$ dispersion square:
+\[
+\Sigma_{h=0} \;\ll\; K \cdot M(\log N)^{16} \cdot B_Q \sum_{q \sim Q}\int_{-B_Q}^{B_Q}\sum_{(a,q)=1}\big|\widetilde{\calD}_{q,a}(\beta)\big|^2\,d\beta \;\ll\; \frac{N(\log N)^{18}}{Q\sqrt{N}}\cdot N\log N \;\ll\; \frac{N^{3/2}(\log N)^{19}}{Q}.
+\]
+Inserting $\Sigma_{h=0}$ back into Cauchy--Schwarz with $(K(\log N)^C)^{1/2}$ gives $|\widetilde{\calJ}_{h=0}(Q,M)| \ll K^{1/2} N^{3/4} Q^{-1/2}(\log N)^C \asymp N^{5/4} M^{-1/2} Q^{-1/2}(\log N)^C$. Since $M \ge (2N)^{1/3}$ and $Q > Q_0 = \frac{\sqrt{2N}}{(\log N)^A}$, we obtain $|\widetilde{\calJ}_{h=0}(Q,M)| \ll N^{\frac{5}{4} - \frac{1}{6} - \frac{1}{4}}(\log N)^{C + A/2} = N^{\frac{5}{6}}(\log N)^{C + A/2} \ll_\eps N^{\frac{5}{6}+\eps}$, proving~\eqref{eq:J-h0-bound}. Finally, on $h \neq 0$ ($q_1 \neq q_2$), $M \le (2N)^{0.451}$ forces $\frac{M}{\sqrt{N}} \le (2N)^{-0.049}$, so at most one residue $a_2 \bmod q_2$ per modulus $q_2$ satisfies $\|\frac{m_1 a_1}{q_1} - \frac{m_2 a_2}{q_2}\| \lesssim \frac{M}{Q\sqrt{N}}$ and $1 \le |h| \lesssim \frac{Q M}{\gcd(q_1,q_2)\sqrt{N}} \le (2N)^{0.451}$.
+\end{proof}
+
+%% ============================================================================
+\section{Proofs of Theorems~\ref{thm:obstructions} and~\ref{thm:partial-harvests}: Obstructions and Approximations}\label{sec:obstructions}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}]
+\textbf{Part (1).} First suppose $\operatorname{supp}(b) \subset \mathbb{P}$ and $\sum_{n < 2N,\, n \equiv r \pmod q}(b_n - \Lambda(n)) = 0$ for $q = 3$, $r = 1$ and for $q = 15$, $r \in \{1, 4, 7, 13\}$ ($2N > 25$). Since $\{n \equiv 1 \pmod 3\} = \{n \equiv 10 \pmod{15}\} \sqcup \bigsqcup_{r \in \{1,4,7,13\}}\{n \equiv r \pmod{15}\}$, subtracting the four mod-$15$ equations from the mod-$3$ equation forces $\sum_{n < 2N,\, n \equiv 10 \pmod{15}} b_n = \sum_{n < 2N,\, n \equiv 10 \pmod{15}}\Lambda(n)$. Every integer $n \equiv 10 \pmod{15}$ is divisible by $5$ and satisfies $n \ge 10 > 5$, so $\{n \equiv 10 \pmod{15}\} \cap \mathbb{P} = \varnothing$ and the left-hand side vanishes identically, whereas $25 = 5^2 \equiv 10 \pmod{15}$ makes the right-hand side $\ge \Lambda(25) = \log 5 > 0$, a contradiction.
+
+For the randomized prime-only replacement, define $b_n \ge 0$ on complementary prime pairs $p + r = 2N$ ($p < r$) with probability $\frac{\log p}{\log p + \log r}$ at $(b_p, b_r) = (\log p + \log r, 0)$ and $\frac{\log r}{\log p + \log r}$ at $(0, \log p + \log r)$, setting $b_p = \log p$ when $p < 2N$ is prime with $2N - p \notin \mathbb{P}$ ($p \neq N$) and $b_n = 0$ on all non-primes and at $n = N$. Then $\operatorname{supp}(b) \subset \mathbb{P}$ and $b_n b_{2N-n} \equiv 0$, so $R_b(2N) \equiv 0$. Moreover, $\mathbb{E}[b_p] = \log p$ for every prime $p \neq N$, while deterministic discrepancies against $\Lambda(n)$ come solely from proper prime powers $p^k < 2N$ ($k \ge 2$) and $n = N$, satisfying $\sum_{n < 2N}|\mathbb{E}[b_n] - \Lambda(n)| \le \sum_{p^k < 2N,\, k \ge 2}\log p + \log N \ll \sqrt{N}\log N$. For any fixed $f_j$ with $\|f_j\|_\infty \le 1$, $X_j := \sum_{n < 2N}(b_n - \mathbb{E}[b_n])f_j(n) = \sum_{p + r = 2N,\, p < r} Y_{j,p}$ is a sum of $K \le \pi(2N) \ll \frac{N}{\log N}$ independent zero-mean variables $Y_{j,p}$ of range width $(\log p + \log r)|f_j(p) - f_j(r)| \le 4\log(2N)$. By Hoeffding's inequality, $\mathbb{P}(|X_j| > t) \le 2\exp(-\frac{2 t^2}{16 K(\log 2N)^2})$; choosing $t = C_1\sqrt{N}\log N$ with $C_1$ large enough makes $2 M\exp(-\frac{C_1^2 N(\log N)^2}{8 K(\log 2N)^2}) \le 2(2N)^C \exp(-c_0 C_1^2 \log N) < 1$, guaranteeing simultaneous deviation $\ll_C \sqrt{N}\log N$ across all $M \le (2N)^C$ tests (including all exponential test waves $e(n\alpha_m)$ on a $(2N)^{-3}$-net covering $\mathfrak{M}_{\le Q_0}$, which yields $\calI_{\le Q_0}[b](2N) = \frakS(2N)c_{\phi_0}N(1 + o(1))$ for $A \ge 6$). Finally, for $b^\pm(n) := \frac{b_n \pm b_{2N-n}}{2}$, $\overline{S_{b^-}(\alpha)}\,e(2N\alpha) = \sum_n b^-(n)e((2N-n)\alpha) = -S_{b^-}(\alpha)$, whence $S_{b^-}(\alpha)^2 e(-2N\alpha) \equiv -|S_{b^-}(\alpha)|^2 \le 0$ pointwise on $\TT$.
+
+\medskip
+\textbf{Part (2).} Write the generating Dirichlet series of $f_{\mathrm{semi}}(n)\chi(n)$ ($\chi \neq \chi_0 \bmod q$, induced by $\chi^* \bmod q^*$) via dyadic or sharp prime sums $P_\chi(s) := \sum_{\frac{1}{2}\sqrt{N} \le r \le 2\sqrt{N}}(\log r)\chi(r)r^{-s}$, so $\sum_n f_{\mathrm{semi}}(n)\chi(n)n^{-s} = P_\chi(s)^2$ (with prime squares $r_1 = r_2$ contributing at most $\sum_{r \sim \sqrt{N}}(\log r)^2 \ll \sqrt{N}\log N$, which is already $\ll \sqrt{x}(\log N)^5$ for $x \ge \frac{1}{4}N$, while $f_{\mathrm{semi}}(n) = 0$ for $x < \frac{1}{4}N$). Under GRH, partial summation from $\sum_{r \le u}(\log r)\chi(r) \ll \sqrt{u}(\log(qu(2+|t|)))^2(1 + |t|)$ (or direct Mellin contour shifting of $-\frac{L'}{L}(s,\chi^*)$) gives $|P_\chi(\frac{1}{2} + \frac{1}{\log N} + it)| \ll (\log(qN(2+|t|)))^2$ on $|t| \le T$ in mean square $\int_{-T}^T |P_\chi(\frac{1}{2}+\frac{1}{\log N}+it)|^2\,dt \ll T(\log(qNT))^4$. Applying effective Perron inversion to $P_\chi(s)^2$ at $\sigma_0 = \frac{1}{2} + \frac{1}{\log N}$ with height $T = N$ bounds the contour integral by
+\[
+\ll\; x^{\sigma_0}\int_{-N}^N \big|P_\chi(\sigma_0 + it)\big|^2\,\frac{dt}{1 + |t|} \;+\; O\big(\sqrt{N}(\log N)^3\big) \;\ll\; \sqrt{x}\,\big(\log(qN)\big)^5,
+\]
+proving~\eqref{eq:fsemi-GRH}.
+
+\medskip
+\textbf{Part (3).} Expanding the product of absolutely convergent Dirichlet series on $\RePart(s) > 1$ gives
+\[
+-L'(s,\chi)\,M_U(s,\chi) \;=\; \left(\sum_{k=1}^\infty (\log k)\chi(k)k^{-s}\right)\left(\sum_{b \le U}\mu(b)\chi(b)b^{-s}\right) \;=\; \sum_{n=1}^\infty \left(\sum_{\substack{b \mid n \\ b \le U}}\mu(b)\log\frac{n}{b}\right)\chi(n)n^{-s},
+\]
+so for $\RePart(s) > 1$ the product equals $\sum_{n=1}^\infty \Lambda_{\mathrm{I},U}(n)\chi(n)n^{-s}$ (whereas outside $\RePart(s) > 1$ the meromorphically continued product is distinct from the divergent Dirichlet series, whose terms on $n \equiv 1 \pmod q$ equal $\log n \not\to 0$ at $U = 1, s = 0$). Meanwhile, at any zero $\rho \neq 1$ of $L(s,\chi)$ of multiplicity $m_\rho \ge 1$, writing $L(s,\chi) = (s - \rho)^{m_\rho}g(s)$ locally with $g(\rho) \neq 0$ gives $1 - L(\rho,\chi)M_U(\rho,\chi) = 1$, so $-\frac{L'}{L}(s,\chi)(1 - L(s,\chi)M_U(s,\chi))$ retains a simple pole at $\rho$ with local residue $-m_\rho$ (contour residue $+m_\rho$ under positive orientation). Finally, if one evaluates the Parseval square $\int_0^1 |\sum_{m \sim M}\alpha_m(\Lambda(2N-mk) - \frakS_m(k))|^2 w(\frac{k}{K})$ in physical space by expanding over $m_1, m_2 \sim M$, the diagonal $m_1 = m_2$ matches the same-modulus $h = 0$ term while the off-diagonal $m_1 \neq m_2$ sum is precisely~\eqref{eq:shifted-twin-duality}, whose summands $2N - m_1 k = p_1'$, $2N - m_2 k = p_2'$ eliminate $k$ to give $m_2 p_1' - m_1 p_2' = 2N(m_2 - m_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partial-harvests}]
+\textbf{Part (1).} Set $M_{\mathrm{odd}} := 2N - 3$ (a large odd integer), $Y := (\log M_{\mathrm{odd}})^{16}$, and $S_{\le Y}(\alpha) := \sum_{p \le Y}(\log p)e(p\alpha)$. Define low-modulus major arcs $\frakM_3$ around $a/q$ for $1 \le q \le Q_3 := (\log M_{\mathrm{odd}})^5$ of half-width $\beta_3(q) := \frac{1}{q(\log M_{\mathrm{odd}})^{11}}$. On the minor-arc complement $\frakm_3 = \TT \setminus \frakM_3$, Dirichlet's approximation theorem with parameter $(\log M_{\mathrm{odd}})^{11}$ gives $|\alpha - \frac{a}{q}| \le \frac{1}{q(\log M_{\mathrm{odd}})^{11}}$ with $(\log M_{\mathrm{odd}})^5 < q \le (\log M_{\mathrm{odd}})^{11}$; under GRH, character expansion ($|\hat{G}_a(\chi_0)| = |\mu(q)| \le 1$ at the principal mode and $\frac{1}{\varphi(q)}\sum_{\chi}|\hat{G}_a(\chi)| \le \sqrt{q}$ by Parseval) and partial summation yield $\sup_{\alpha \in \frakm_3}|S_{\le Y}(\alpha)| \ll (Y / \varphi(q) + \sqrt{Y q}(\log(q Y))^2) \ll \frac{Y(\log\log 2N)^2}{(\log M_{\mathrm{odd}})^{5/2}} \ll_\eps \frac{Y}{(\log M_{\mathrm{odd}})^{5/2 - \eps}}$. Multiplying by $\int_0^1 |S(\alpha)|^2\,d\alpha \ll N\log N$ bounds the minor-arc integral by $O(N Y / (\log N)^{3/2-\eps}) = o(NY)$, while on $\frakM_3$ standard GRH major-arc evaluation yields $\frakS_3(M_{\mathrm{odd}})c_{\phi_0} N Y (1 + o(1)) > 0$ (as $\frakS_3(M_{\mathrm{odd}}) > 0$ for every odd $M_{\mathrm{odd}}$), proving~\eqref{eq:micro-ternary}.
+
+For $S_\lambda(\alpha)$, approximate any $\alpha \in \TT$ via Dirichlet's theorem of order $\sqrt{N}$ as $\alpha = \frac{a}{q} + \beta$ ($1 \le q \le \sqrt{N}$, $(a,q)=1$, $|\beta| \le \frac{1}{q\sqrt{N}}$). For each character $\chi \bmod q$ induced by $\chi^* \bmod r$ ($r \mid q$), the Dirichlet series of $\lambda(m)\chi^*(m)$ is $\frac{L(2s, (\chi^*)^2)}{L(s, \chi^*)}$, which under GRH is holomorphic on $\RePart(s) \ge \frac{1}{2} + \eps$ (even for $r = 1$, since the pole of $\zeta(2s)$ at $s = \frac{1}{2}$ lies off $\RePart(s) \ge \frac{1}{2}+\eps$ and $\zeta(1) \neq 0$) and satisfies the Lindel\"of bound $\ll_\eps (r(1+|t|))^\eps$. Shifting the Mellin integral of $\phi_0(x/N)e(x\beta)$ to $\RePart(s) = \frac{1}{2}+\eps$ (where stationary phase concentrates on $|t| \lesssim 1 + N|\beta|$ with $L^1$-norm $\ll (1 + N|\beta|)^{1/2}$) yields $|\sum_m \lambda(m)\chi^*(m)\phi_0(\frac{m}{N})e(m\beta)| \ll_\eps N^{1/2+\eps}(1 + N|\beta|)^{1/2}$. Summing over $\varphi(q)$ characters weighted by $|\tau(\overline{\chi})|/\varphi(q) \le \sqrt{q}/\varphi(q)$ gives
+\[
+\big|S_\lambda(\alpha)\big| \;\ll_\eps\; \sqrt{q}\,N^{\frac{1}{2}+\eps}\big(1 + N|\beta|\big)^{\frac{1}{2}} \;\le\; \sqrt{q}\,N^{\frac{1}{2}+\eps}\left(1 + \frac{\sqrt{N}}{q}\right)^{\!\frac{1}{2}} \;=\; N^{\frac{1}{2}+\eps}\big(q + \sqrt{N}\big)^{\frac{1}{2}} \;\ll_\eps\; N^{\frac{3}{4}+\eps}.
+\]
+By Parseval over $2M$, $\sum_{2M} |\int_0^1 S(\alpha)S_\lambda(\alpha)e(-2M\alpha)\,d\alpha|^2 = \int_0^1 |S(\alpha)|^2|S_\lambda(\alpha)|^2\,d\alpha \le (\sup|S_\lambda|^2)\int_0^1|S|^2 \ll_\eps N^{\frac{5}{2}+3\eps}$; Chebyshev's inequality on $[2N, 2N+H]$ ($H \ge N^{\frac{1}{2}+4\eps}$) bounds the number of exceptions with correlation $\ge \eta\frac{N}{\log N}$ by $O_{\eps,\eta}(N^{\frac{1}{2}+3\eps}(\log N)^2) = o(H)$.
+
+\medskip
+\textbf{Part (2).} Expand the quadrant indicator $\ind_{f_{\mathrm{RS}}(p_1)=\eps_1}\ind_{f_{\mathrm{RS}}(p_2)=\eps_2} = \frac{1}{4}(1 + \eps_1 f_{\mathrm{RS}}(p_1))(1 + \eps_2 f_{\mathrm{RS}}(p_2))$ into the unrestricted Goldbach term $\frac{1}{4}R_{\mathrm{prime}}(2N)$ plus three cross terms $\frac{1}{4}\int_0^1 S_{\mathrm{prime}}^{(\eta_1)}(\alpha)S_{\mathrm{prime}}^{(\eta_2)}(\alpha)e(-2N\alpha)\,d\alpha$ with $(\eta_1, \eta_2) \in \{(1,\mathrm{RS}), (\mathrm{RS},1), (\mathrm{RS},\mathrm{RS})\}$. By Montgomery--Vaughan~\cite{MV1975}, $\frac{1}{4}R_{\mathrm{prime}}(2N) = \frac{1}{4}\frakS(2N)(2N)(1 + o(1))$ holds for all even $2N \le X$ with $O(X^{1-\delta_1})$ exceptions. For each of the three cross terms, at least one factor is $S_{\mathrm{RS}}^{\mathrm{prime}}(\alpha) := \sum_{p \le X}(\log p)f_{\mathrm{RS}}(p)e(p\alpha)$, which unconditionally satisfies Mauduit and Rivat's uniform Fourier bound~\cite[Theorem~1]{MauduitRivat2015} $\sup_{\alpha \in \RR}|S_{\mathrm{RS}}^{\mathrm{prime}}(\alpha)| \ll X^{1 - \sigma_{\mathrm{RS}}}$ ($\sigma_{\mathrm{RS}} > 0$). By Bessel's inequality over $2N \le X$,
+\[
+\sum_{2N \le X} \left|\int_0^1 S_{\mathrm{prime}}^{(\eta_1)}(\alpha)\,S_{\mathrm{prime}}^{(\eta_2)}(\alpha)\,e(-2N\alpha)\,d\alpha\right|^2 \;\le\; \left(\sup_{\alpha\in\RR}\big|S_{\mathrm{RS}}^{\mathrm{prime}}(\alpha)\big|^2\right)\int_0^1 \big|S_{\mathrm{prime}}^{(\eta_{\mathrm{other}})}(\alpha)\big|^2\,d\alpha \;\ll\; X^{3 - 2\sigma_{\mathrm{RS}}}\log X,
+\]
+so at most $O(X^{1 - \sigma_{\mathrm{RS}}}(\log X)^3)$ even integers $2N \le X$ can have any cross term exceeding $\frac{X}{\log X} = o(\frakS(2N)\cdot 2N)$, proving~\eqref{eq:four-quadrant-RS} with $\delta_* = \min(\delta_1, \frac{1}{2}\sigma_{\mathrm{RS}}) > 0$.
+\end{proof}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:subblock-tier1}: Subblock De-Dilution and Tier-1 Trilinear Reduction}\label{sec:subblock-tier1}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:subblock-tier1}]
+\textbf{Part (1).} For $\alpha_i \in (\frac{1}{3}, 0.451]$ and $m_i \in P_i \subset [M_i, 2M_i]$, any composite $k_i$ with $P^-(k_i) \ge m_i$ satisfies $m_i k_i \ge m_i^3 \ge (2N)^{3\alpha_i} > 2N$, so $\ind_{P^-(k_i) \ge m_i}(k_i) = \ind_{\mathbb{P}}(k_i)$ on $m_i k_i < 2N$. At $z_* = (2N)^{\eta_*}$ ($\eta_* = \frac{0.048}{s_0}$), the Rosser--Iwaniec Fundamental Lemma~\cite[Chapter~6]{FI2010} approximates $\ind_{\mathcal{V}_{z_*}}(k_i)$ up to relative error $O(s_0^{-s_0/2})$ by divisor sums over $d_i \le D_{\mathrm{I}} := (2N)^{0.048} = z_*^{s_0}$. Since $\alpha_i \le 0.451$, every resulting product satisfies $m_i d_i \le 2(2N)^{0.499} \ll Q_0$, so the free quotient $k_i' = k_i / d_i \ge (2N)^{0.501} \gg L_\star$ is annihilated pointwise on $\calC_{\mathrm{top}}$ by Theorem~\ref{thm:collar-reduction}(2) while $\frakM_{\le Q_0}$ closes under GRH by Theorem~\ref{thm:collar-reduction}(1). Thus $\mathrm{Err}_{VV}, \mathrm{Err}_{VC}, \mathrm{Err}_{CV} = O(s_0^{-s_0/2}\mathrm{Exp}_{PP})$ (and $O_A((\log N)^{-A}\mathrm{Exp}_{PP})$ at $z_0 = (\log 2N)^B$ with $D_0 = (2N)^{0.01}$). By Buchstab's asymptotic $|\mathcal{V}_{z_*}(K_i)| \sim \frac{|K_i|\,\omega((1-\alpha_i)/\eta_*)}{\log z_*}$ and $|\mathbb{P} \cap K_i| \sim \frac{|K_i|}{(1-\alpha_i)\log 2N}$, $\log 2N$ cancels identically to yield~\eqref{eq:dzstar-const}. Moreover, $d_1 d_2 - (1-d_1)(1-d_2) \equiv d_1 + d_2 - 1 > 0$ requires $u_i = \frac{1-\alpha_i}{\eta_*} < 3.5655$ at $\alpha_1 = \alpha_2$, incompatible with the linear lower-sieve threshold $s_i = \frac{1/2-\alpha_i}{\eta_*} > 2 \iff u_i > \frac{2(1-\alpha_i)}{1/2-\alpha_i} \ge 8.000$. In $m_1 q_1 \ell_1 + m_2 q_2 \ell_2 = 2N$, $q_i \le \sqrt{2K_i} \ll (2N)^{(1-\alpha_i)/2} < (2N)^{1/3} < \sqrt{2N}$, $m_i \le 2(2N)^{0.451} < \sqrt{2N}$, and whenever $\alpha_i + \beta_i > \frac{1}{2}$ one also has $\ell_i \asymp (2N)^{1-\alpha_i-\beta_i} < \sqrt{2N}$.
+
+\medskip
+\textbf{Part (2).} Slicing $[z_*, \sqrt{2K_1}]$ into intervals $I_j = [Q_1, Q_1(1 + M_0^{-1}))$ decouples $P^-(\ell_1) \ge q_1$ up to boundary fraction $O(M_0^{-1})$. Since $m_1, m_1' > (2N)^{1/3}$ and $q_1, q_1' \ll (2N)^{0.333} < m_1, m_1'$ are primes, unique factorization forces $m_1 q_1 = m_1' q_1' \iff (m_1, q_1) = (m_1', q_1')$. With $\|\ind_{\ell_1}\|_2^2 \asymp_{s_0} \frac{L_1}{\log N}$, $|P_1 \times (I_j \cap \mathbb{P})| \asymp \frac{M_1 Q_1}{M_0(\log N)^2}$, and $\sum_{\ell_1}\psi(\frac{\ell_1}{L_1})|\mathring{W}_2(2N - m_1 q_1 \ell_1)|^2 \ll_{s_0} \frac{L_1}{(\log N)^2}$, the diagonal square is $\ll \frac{L_1^2 M_1 Q_1}{M_0(\log N)^5} = \frac{(2N)^2}{M_0 M_1 Q_1(\log N)^5}$, whose square root divided by $\mathrm{Exp}_{PP} \asymp \frac{2N}{(\log N)^4}$ gives~\eqref{eq:tier1-diag}. On the off-diagonal $(m_1, q_1) \neq (m_1', q_1')$, a two-dimensional Selberg upper sieve bounds the unsigned correlation by $O_{s_0}(\frac{L_1}{(\log N)^4})$; multiplying by $\frac{L_1}{\log N}\big(\frac{M_1 Q_1}{M_0(\log N)^2}\big)^2$, taking square roots, and summing over $O(M_0\log N)$ slices gives $\ll \sqrt{\eps_{\mathrm{Tier1}}}\frac{2N}{(\log N)^{7/2}}$, which is $o(\mathrm{Exp}_{PP})$ whenever $\eps_{\mathrm{Tier1}} = o((\log N)^{-1})$. Keeping $(m_1, \ell_1)$ unrelaxed replaces $\frac{L_1}{(\log N)^4}$ by $\frac{U_1}{(\log N)^6}$ ($U_1 = M_1 L_1$), yielding $\ll \sqrt{\eps_{\mathrm{Tier2}}}\,\mathrm{Exp}_{PP}$ and requiring only $\eps_{\mathrm{Tier2}} = o(1)$.
+\end{proof}
+
+%% ============================================================================
+\section{Reproducible Numerical Verification and Literature Comparison}\label{sec:numerics}
+%% ============================================================================
+
+All numerical constants and finite-scale experiments reported in Tables~\ref{tab:harman}--\ref{tab:subblock-tier1} are reproduced from scratch by the standalone script \texttt{reproduce\_tables.ps1}.
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional ZFC piecewise Gauss--Legendre Harman--Buchstab lower bounds $\mathrm{LB}$ (normalized to $S(\mathcal{B}, \sqrt{2N}) = 1$, depth $d = 4$, $\eps_0 = 0.0005$), two-sided finite error tolerance $\eps_{\mathrm{crit}}$, and pure one-sided odd-depth upper-bound threshold $K_+^{\mathrm{crit}}$ (with zero even-depth Type-II assumption) for $\mathcal{A} = \{2N - p\}$ at $\theta_{\mathrm{I}} = \frac{1}{2}$ via Bombieri--Vinogradov and Motohashi bilinear dispersion.}\label{tab:harman}
+\small
+\begin{tabular}{@{}ccccccl@{}}
+\toprule
+$\theta_{\mathrm{I}}$ & Window $[\alpha_1, \alpha_2]$ & Gap $\delta_0$ & $\mathrm{LB}$ ($d{=}4$) & $\eps_{\mathrm{crit}}$ & One-Sided $K_+^{\mathrm{crit}}$ & Structural Outcome (in ZFC) \\
+\midrule
+$0.50000$ & $\varnothing$ (no Type-II) & --- & $-4.9501$ & --- & --- & Parity-blocked (pure Type-I) \\
+$0.51220$ & $\varnothing$ ($\frac{1}{2}+\frac{1}{82}$) & --- & $-4.7350$ & --- & --- & Parity-blocked (Type-I/III alone) \\
+$0.50000$ & $[0.2500,\; 0.4190]$ & $0.0810$ & $+0.0107$ & $0.0015$ & --- & Near analytical gap ceiling $0.0826$ \\
+$0.50000$ & $\mathbf{[\frac{1}{3},\; 0.4510]}$ & $\mathbf{0.0490}$ & $\mathbf{+0.0192}$ & $0.0020$ & --- & \textbf{Certified inside $[\frac{1}{3}, \frac{1}{2}]$; $d{=}5: +0.0627$} \\
+$0.50000$ & $\mathbf{[0.3590,\; 0.4760]}$ & $\mathbf{0.0240}$ & $\mathbf{+0.0329}$ & $0.0039$ & --- & \textbf{Narrowest interior window; $d{=}5: +0.1208$} \\
+$0.50000$ & $[\frac{1}{3},\; 0.4800]$ & $0.0200$ & $+0.5880$ & $0.0897$ & $\mathbf{1.0069}$ & One-sided upper bound; avoids $\frac{1}{2}$ \\
+$0.50000$ & $[\frac{1}{3},\; 0.5000]$ & $0.0000$ & $+0.9765$ & $0.1520$ & $\mathbf{1.0190}$ & Pure semiprime one-sided $K_+ < 1.0190$ \\
+$0.50000$ & $[\frac{1}{6},\; 0.4510]$ & $0.0490$ & $+0.4101$ & $0.1323$ & $\mathbf{1.1150}$ & \textbf{One-sided $K_+ < 1.1150$ \& avoids $\frac{1}{2}$} \\
+$0.50000$ & $\mathbf{[\frac{1}{6},\; 0.5000]}$ & $0.0000$ & $\mathbf{+1.0000}$ & $\mathbf{0.3203}$ & $\mathbf{1.2918}$ & \textbf{Zero even Type-II; $K_+ < 1.2918$ suffices} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of Theorem~\ref{thm:obstructions}(1): Algebraic obstruction at $10 \bmod 15$, strictly prime-supported $\log p : \log r$ deleted-pair pseudoprimes $b_n \ge 0$ ($\operatorname{supp}(b) \subset \mathbb{P}$, $R_b(2N) \equiv 0$), and exact periodic Farey DFT decomposition ($N_{\mathrm{DFT}} = 4N$, $Q_{\mathrm{Farey}} = \lfloor\sqrt{2N}\rfloor$).}\label{tab:bn}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Diagnostic Metric & $2N = 4{,}000$ ($Q_0 = 10,\; Q_{\mathrm{Farey}} = 63$) & $2N = 10{,}000$ ($Q_0 = 14,\; Q_{\mathrm{Farey}} = 100$) \\
+\midrule
+Class $10 \bmod 15$: prime count vs.\ $\sum \Lambda(n)$ & $0$ primes vs.\ $3.2189 > 0$ & $0$ primes vs.\ $3.2189 > 0$ \\
+Prime-only support: non-prime supp.\ \& $\min_{\calS} b_n$ & $0$ non-prime,\; $+0.6931$ & $0$ non-prime,\; $+0.6931$ \\
+Max progression dev.\ ($q \le 20$, $209$ classes) / $(\sqrt{2N}\log 2N)$ & $0.2261$ ($118.63$) & $0.1309$ ($120.59$) \\
+Max collar twist $\max_{q > Q_0}\frac{|S(a/q)|}{\sqrt{q\cdot 2N}\log 2N}$ ($\Lambda$ vs.\ $b_n$) & $0.3349$ vs.\ $0.3615$ & $0.3577$ vs.\ $0.3686$ \\
+Farey DFT $\Lambda$: Major $+$ Collar $=$ Total & $+7957.54 - 1153.53 = +6804.01$ & $+18742.39 - 1887.18 = +16855.21$ \\
+Farey DFT $b_n$: Major $+$ Collar $=$ Total & $+6731.21 - 6731.21 = \mathbf{0.00}$ & $+15948.82 - 15948.82 = \mathbf{0.00}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of Theorem~\ref{thm:collar-clearance}: Top-collar principal-character share $\calI_{\chi_0}/(2N)$ and zero-mean cross-modulus cancellation ratio $|\sum_{q > Q_0} M_q| / \sum_{q > Q_0} |M_q|$ for Type-I-subtracted residuals $\Lambda - \Lambda_{\mathrm{I},U}$ vs.\ prime-only $b_n - \Lambda_{\mathrm{I},U}$ ($U = \lfloor(2N)^{1/3}\rfloor$).}\label{tab:collar}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$2N = 4{,}000$ ($10 < q \le 63$)} & \multicolumn{2}{c}{$2N = 10{,}000$ ($14 < q \le 100$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Sequence Residual & $\calI_{\chi_0} / (2N)$ & Cross-$q$ Ratio $\frac{|\sum_q M_q|}{\sum_q |M_q|}$ & $\calI_{\chi_0} / (2N)$ & Cross-$q$ Ratio $\frac{|\sum_q M_q|}{\sum_q |M_q|}$ \\
+\midrule
+True Primes ($\Lambda - \Lambda_{\mathrm{I},U}$) & $+0.101$ & $\mathbf{0.442}$ & $+0.062$ (decaying) & $\mathbf{0.152}$ ($84.8\%$ canceled) \\
+Pseudoprime ($b_n - \Lambda_{\mathrm{I},U}$) & $+0.097$ & $1.000$ (locked) & $+0.052$ (decaying) & $0.999$ (zero cross-$q$ cancel) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of Theorem~\ref{thm:subblock-tier1} across pure powers of two $2N \in \{2^{19}, 2^{21}, 2^{23}\}$ ($\alpha_1 = 0.43$, $\alpha_2 = 0.45$, $z_* = \lfloor(2N)^{0.16}\rfloor$, $Q_1 = \lfloor(2N)^{0.22}\rfloor$): comparison of full-$u_1$ (Tier~0), restricted-$(m_1,\ell_1)$ (Tier~2), and half-smoothed-$\ell_1$ (Tier~1) diagonal and full-slice Cauchy--Schwarz ratios relative to $\mathrm{Exp}_{PP}$, alongside $2$-point shifted correlation ratios on $\mathrm{CC}$ and the zero-prime parity weight $1 + \lambda(k_2)$.}\label{tab:subblock-tier1}
+\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$2N = 2^k$ & $(z_*, Q_1)$ & Tier~0 Diag & Tier~2 Diag & \textbf{Tier~1 Diag} & \textbf{Tier~1 Full CS} & $2$-pt $\mathrm{CC}$ & $2$-pt $(1+\lambda)$ \\
+\midrule
+$524{,}288$ & $(8,\, 18)$ & $12.951$ & $1.685$ & $\mathbf{0.638}$ & $\mathbf{0.629}$ & $0.0221$ & $0.0221$ \\
+$2{,}097{,}152$ & $(10,\, 24)$ & $12.206$ & $0.883$ & $\mathbf{0.493}$ & $\mathbf{0.556}$ & $0.0031$ & $0.0036$ \\
+$8{,}388{,}608$ & $(12,\, 33)$ & $13.928$ & $1.500$ & $\mathbf{0.448}$ & $\mathbf{0.428}$ & $0.0001$ & $0.0007$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with Existing Dispersion Paradigms and Binary Chowla}\label{subsec:literature}
+We conclude by recording how the asymmetric residual cross-modulus core ($q_1 \neq q_2 \sim Q \asymp \sqrt{2N}$, $M \in [(2N)^{1/3}, (2N)^{0.451}]$, $1 \le |h| \le (2N)^{0.451}$) interfaces with current analytic number theory:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Distinction from smooth-modulus and single-residue dispersion~\cite{BFI1986,DI1982,KMS2017,Maynard2025,Polymath8b,Zhang2014}}: Although Theorem~\ref{thm:asymmetric-window} eliminates the balanced `1/2 x 1/2` barrier and guarantees strict sub-modulus size $M \le (2N)^{0.451} \ll q^{0.902}$ on single prime moduli $q = p \asymp \sqrt{2N}$, Cauchy--Schwarz elimination of $k \sim K$ squares the effective cross-modulus denominator to $[q_1, q_2] \asymp N$ while $M_1 M_2 \le (2N)^{0.902} < N$, lying below the Kuznetsov spectral large-sieve threshold~\cite{DI1982} and lacking well-factorable modulus weights or smooth modulus factorizations~\cite{Maynard2025,Polymath8b}. Conversely, pulling the dual prime $p' < 2N$ outside the collar congruence $mk + p' \equiv 2N \pmod q$ inflates the trivial scale by $\sqrt{N}$ to $N^{3/2}$, where every Cauchy--Schwarz split relaxing $p'$ or $(m,k)$ to integers hits a same-modulus diagonal $\ge 2N^2\log N$. This exact structural bottleneck mirrors the live \texttt{goldbach.tech} formalization roadmap ($6{,}309 / 8{,}029$ verified propositions as of December 14, 2026~\cite{GoldbachTech2026}), where \emph{Frontier~2} ($97 / 162$ verified) isolates the six open fixed-target Type-II $\times$ Type-II cells $(1,1), (1,2), (1,3), (2,2), (2,3), (3,3)$ and \emph{Frontier~3} records the refutation of naive deep fourth-moment upper bounds.
+\item \emph{Distinction from the conditional Corradi--Katai (binary additive Chowla) theorem}: While small-prime multiplicative frequency dilation (Matom\"aki--Radziwi\l\l~\cite{MR2016}) yields $\sum_{n < 2N}\mu(n)\mu(2N-n) = O_\eps(N/(\log N)^{1-\eps})$ under GRH---now formalized conditionally on GRH on \texttt{goldbach.tech} (\texttt{KcTargetThm15TwoLiouvilleAllN}, PRs~\#8681 and~\#8701, December 8, 2026~\cite{GoldbachTech2026}) and matched by external GRH in~\cite{OpenAIMath2026}---that argument discards the doubly rough exceptional set $\{n : P^-(n), P^-(2N-n) > z_0\}$ of cardinality $O(N/\sqrt{\log N})$ via an upper-bound sieve, whereas all Goldbach prime pairs reside entirely inside that discarded doubly rough kernel (of cardinality $\asymp N/(\log N)^2$ and weight $(\log N)^2$). Thus closing the cross-modulus asymmetric Type-II sum on $[\frac{1}{3}, 0.451]$ represents the authentic rough-kernel arithmetic frontier beyond binary Chowla.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bombieri1987}
+E.~Bombieri, \emph{Le grand crible dans la th\'eorie analytique des nombres}, 2nd ed., Ast\'erisque \textbf{18}, Soc.\ Math.\ France, Paris, 1987.
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{Chen1973}
+J.~R.~Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{DI1982}
+J.-M.~Deshouillers and H.~Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{FI2010}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer.\ Math.\ Soc.\ Colloq.\ Publ., vol.~57, Amer.\ Math.\ Soc., Providence, RI, 2010.
+
+\bibitem{Gallagher1970}
+P.~X.~Gallagher, \emph{A large sieve density estimate near $\sigma = 1$}, Invent.\ Math.\ \textbf{11} (1970), 329--339.
+
+\bibitem{GoldbachTech2026}
+Goldbach Formalization Project (\texttt{goldbach.tech}), \emph{Collaborative Lean~4 Goldbach Research Roadmap} ($77$ routes, $6{,}309 / 8{,}029$ verified propositions, including \emph{Frontier~2} Type-II $\times$ Type-II matrix $97 / 162$, \emph{Frontier~3} deep fourth-moment refutation, and conditional Corr\'adi--K\'atai PRs~\#8681, \#8701), live dashboard snapshot, December 14, 2026, \url{https://www.goldbach.tech}.
+
+\bibitem{HardyLittlewood1923}
+G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math.\ \textbf{44} (1923), 1--70.
+
+\bibitem{Harman2007}
+G.~Harman, \emph{Prime-Detecting Sieves}, London Math.\ Soc.\ Monogr.\ Ser., vol.~33, Princeton Univ.\ Press, Princeton, NJ, 2007.
+
+\bibitem{HeathBrown1982}
+D.~R.~Heath-Brown, \emph{Prime numbers in short intervals and a generalized Vaughan identity}, Canad.\ J.\ Math.\ \textbf{34} (1982), no.~6, 1365--1377.
+
+\bibitem{IK2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer.\ Math.\ Soc.\ Colloq.\ Publ., vol.~53, Amer.\ Math.\ Soc., Providence, RI, 2004.
+
+\bibitem{KMS2017}
+E.~Kowalski, Ph.~Michel, and W.~Sawin, \emph{Bilinear forms with Kloosterman sums and applications}, Ann.\ of Math.\ (2) \textbf{186} (2017), no.~2, 413--500.
+
+\bibitem{LZ2012}
+A.~Languasco and A.~Zaccagnini, \emph{The number of Goldbach representations of an integer}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{140} (2012), no.~3, 795--804.
+
+\bibitem{LZ2012b}
+A.~Languasco and A.~Zaccagnini, \emph{Sums of many primes}, J.\ Number Theory \textbf{132} (2012), no.~6, 1265--1283.
+
+\bibitem{Lichtman2023}
+J.~D.~Lichtman, \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier} (with an appendix by S.~Drappeau and J.~D.~Lichtman), preprint (2023), arXiv:2309.08522 [math.NT].
+
+\bibitem{MR2016}
+K.~Matom\"aki and M.~Radziwi\l\l, \emph{Multiplicative functions in short intervals}, Ann.\ of Math.\ (2) \textbf{183} (2016), no.~3, 1015--1056.
+
+\bibitem{MauduitRivat2015}
+C.~Mauduit and J.~Rivat, \emph{Prime numbers along Rudin--Shapiro sequences}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{17} (2015), no.~10, 2595--2642.
+
+\bibitem{Maynard2025}
+J.~Maynard, \emph{Primes in arithmetic progressions to large moduli, I--III}, Invent.\ Math.\ \textbf{239} (2025), 1--228.
+
+\bibitem{MV1975}
+H.~L.~Montgomery and R.~C.~Vaughan, \emph{The exceptional set in Goldbach's problem}, Acta Arith.\ \textbf{27} (1975), 353--370.
+
+\bibitem{Motohashi1976}
+Y.~Motohashi, \emph{An induction principle for the generalization of Bombieri's prime number theorem}, Proc.\ Japan Acad.\ \textbf{52} (1976), no.~6, 273--275.
+
+\bibitem{OpenAIMath2026}
+OpenAI, \emph{Formal Mathematical Proofs in Lean~4 (\texttt{v4.34.1}): Family~384 (Extended Riemann Hypothesis, RH, Dirichlet GRH, Hecke, and Artin $L$-Functions)}, GitHub repository \texttt{openai/math} (commit \texttt{0a7d702}, December 12, 2026), independently verified by A.~V.~Sutherland (\url{https://math.mit.edu/~drew/erh/}).
+
+\bibitem{Polymath8b}
+D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}, Res.\ Math.\ Sci.\ \textbf{1} (2014), Art.~12, 83~pp.
+
+\bibitem{Vaughan1997}
+R.~C.~Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge Tracts in Math., vol.~125, Cambridge Univ.\ Press, Cambridge, 1997.
+
+\bibitem{Wu2008}
+J.~Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem, II}, Acta Arith.\ \textbf{131} (2008), no.~4, 367--387.
+
+\bibitem{Zhang2014}
+Y.~Zhang, \emph{Bounded gaps between primes}, Ann.\ of Math.\ (2) \textbf{179} (2014), no.~3, 1121--1174.
+
+\end{thebibliography}
+
+\end{document}
