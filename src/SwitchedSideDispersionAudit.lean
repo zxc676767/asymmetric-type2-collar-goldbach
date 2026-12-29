@@ -15,7 +15,7 @@ Covers:
 set_option autoImplicit false
 open Finset
 
-namespace GoldbachZfcReduction.AntigravityAudit47
+namespace GoldbachZfcReduction.SwitchedSideDispersionAudit
 
 /-- Theorem 1: Weighted orthogonal projection in Selberg space satisfies Pythagoras domination. -/
 theorem orth_proj_energy_le {ι : Type*} (s : Finset ι) (m Y P : ι → ℝ)
@@ -206,4 +206,4 @@ theorem composite_moduli_deletion_invariant (K W : Finset ℕ) (c w o : ℕ → 
 #print axioms upgraded_residual_test
 #print axioms composite_moduli_deletion_invariant
 
-end GoldbachZfcReduction.AntigravityAudit47
+end GoldbachZfcReduction.SwitchedSideDispersionAudit

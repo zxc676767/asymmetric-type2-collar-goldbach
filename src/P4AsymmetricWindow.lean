@@ -32,7 +32,7 @@ set_option autoImplicit false
 namespace GoldbachZfcReduction.P4AsymmetricWindow
 noncomputable section
 open Finset MeasureTheory GoldbachZfcReduction GoldbachZfcReduction.Papers47
-open AntigravityAudit47
+open SwitchedSideDispersionAudit
 open scoped Classical
 
 /- ### 1. Balanced-Gap `(1/2) * tanh(1/6)` Equivalence and Chen Role-Reversal Dominance -/

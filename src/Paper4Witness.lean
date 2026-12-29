@@ -1,10 +1,10 @@
 import Paper4
-import AntigravityAudit47
+import SwitchedSideDispersionAudit
 
 /- Connect the two logarithmic certificates of the review to actual integrals. -/
 namespace GoldbachZfcReduction.Papers47
 noncomputable section
-open MeasureTheory AntigravityAudit47
+open MeasureTheory SwitchedSideDispersionAudit
 
 def cap (x : ℝ) : ℝ := 2 / (thetaTwo x * x * (1-x))
 def witness (x : ℝ) : ℝ := (4/(1+1/20000)) / (x * (1-x))
