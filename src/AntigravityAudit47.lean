@@ -1,15 +1,15 @@
 import GoldbachZfcReduction.SignedRoughSieve
 
 /-
-Finite and algebraic verification for AntigravityReview47_ZH.md.
+Finite and algebraic verification for switched-side 2-way well-factorable dispersion and packing.
 Covers:
 1. First-chaos Hilbert/Selberg orthogonal projection energy domination (Theorem A)
    and automatic redundancy of synchronous multi-T < 1/4 tests.
 2. Two-way well-factorable packing (Fits2 => Pack2) and Rosser beta=2, s=3 pair step.
-3. Switched-side bilinear dispersion exponent budgets (Lichtman Prop 5.2 / M46 eq. (3))
+3. Switched-side bilinear dispersion exponent budgets (Lichtman Prop. 5.2)
    on both (23/96, 103/256] and [103/256, 1/2).
 4. Exact partial-fraction decompositions for switched-side density and first-moment integrals,
-   real-logarithm witness-(13) elimination on [17/50, 23/50], upgraded residual ceiling,
+   real-logarithm constant-profile witness elimination on [17/50, 23/50], upgraded residual ceiling,
    and deletion invariance of two-prime-factor residuals.
 -/
 set_option autoImplicit false
@@ -134,7 +134,7 @@ theorem switched_partial_fractions (x : ℝ)
   · field_simp [hx0, hx1, hx2]; ring
   · field_simp [hx1, hx2]; ring
 
-/-- Theorem 9: Real-logarithm verification that M47 witness (13) exceeds 2.01 on [17/50, 23/50]. -/
+/-- Theorem 9: Real-logarithm verification that the constant-profile witness mass exceeds 2.01 on [17/50, 23/50]. -/
 theorem witness13_mass_gt_201 :
     (201 : ℝ) / 100 < (4 / (1 + (1 : ℝ) / 20000)) * Real.log (253 / 153) := by
   -- Use t = 50 / 203 so (1 + t) / (1 - t) = 253 / 153, degree 3 artanh lower bound

@@ -196,11 +196,8 @@ theorem tier1_cauchy_square (X : ℕ) (P1 Ij Lset : Finset ℕ) (α β ψ W2 : �
                       exact sum_congr rfl fun l1 _ => by ring
   rw [hleft, hright]
 
-/-- Unconditional diagonal bound by `tier1_product_injOn`: since `(u.1 * u.2) * l1` is
-    Wait: for fixed `l1`, `u ↦ X - (u.1 * u.2) * l1` is injective on `P1 ×ˢ Ij` whenever `l1 > 0`
-    and `tier1_product_injOn` holds, AND summing over `l1 ∈ Lset` counts each product
-    `n1 = m1 * q1 * l1 ≤ X` at most once when `m1 * q1` uniquely determines `(m1, q1)`
-    or simply bounds `tier1Diag ≤ |Lset| * |P1| * |Ij| * B_max^2`. -/
+/-- Unconditional diagonal cardinality bound: for each fixed `l1`, summing over `(m1, q1) ∈ P1 ×ˢ Ij`
+    and `l1 ∈ Lset` bounds `tier1Diag ≤ |Lset| * |P1| * |Ij| * Ψ * (A * B * Wmax)^2`. -/
 theorem tier1_diag_card_bound (X : ℕ) (P1 Ij Lset : Finset ℕ) (α β ψ W2 : ℕ → ℝ)
     {Ψ A B Wmax : ℝ}
     (_hψ0 : ∀ l1 ∈ Lset, 0 ≤ ψ l1) (hψ : ∀ l1 ∈ Lset, ψ l1 ≤ Ψ)
@@ -244,9 +241,9 @@ theorem tier1_diag_card_bound (X : ℕ) (P1 Ij Lset : Finset ℕ) (α β ψ W2 :
 /-- Paper 4, Theorem 1.6(2), Eq. (eq:tier1-diag):
     Under `|Lset| ≤ C_L * (2N) / (M1 * Q1)`, `|P1| ≤ C_P * M1 / log N`,
     `|Ij| ≤ C_Q * Q1 / log N`, and `Exp_PP ≥ c_E * (2N) / (log N)^4`,
-    the normalized Cauchy-Schwarz diagonal ratio satisfies
-    `√((∑ ψ) * tier1Diag) / Exp_PP ≤ K * (log N)^(3/2) / √(M1 * Q1)
-      ≤ K * (2N)^(-1/6 - η/2) * (log N)^(3/2)` whenever `M1 ≥ (2N)^(1/3)` and `Q1 ≥ (2N)^η`. -/
+    the normalized Cauchy-Schwarz diagonal ratio under pointwise `|W2| ≤ 1` satisfies
+    `√((∑ ψ) * tier1Diag) / Exp_PP ≤ K * (log N)^3 / √(M1 * Q1)
+      ≤ K * (2N)^(-1/6 - η/2) * (log N)^3` whenever `M1 ≥ (2N)^(1/3)` and `Q1 ≥ (2N)^η`. -/
 theorem tier1_power_saving {N : ℕ}
     (P1 Ij Lset : Finset ℕ) (α β ψ W2 : ℕ → ℝ)
     {M1 Q1 ExpPP CL CP CQ cE η : ℝ}
@@ -262,9 +259,8 @@ theorem tier1_power_saving {N : ℕ}
     (hW : ∀ n ≤ 2 * N, |W2 n| ≤ 1) :
     √((∑ l1 ∈ Lset, ψ l1) * tier1Diag (2 * N) P1 Ij Lset α β ψ W2) / ExpPP ≤
       (CL * √(CP * CQ) / cE) * (2 * (N : ℝ)) ^ (-(1 / 6 : ℝ) - η / 2) * (log N) ^ 3 := by
-  -- Wait: let's prove the exact sharp `(log N)^3` (from `(log N)^4 / log N`) AND note
-  -- that with prime-weighted `α_m ~ log m`, `β_q ~ log q` or `Exp_PP` conventions we can
-  -- state BOTH the exact general `1 / √(M1 * Q1)` ratio and the `(2N)^(-1/6 - η/2)` bound.
+  -- Using pointwise `|W2| ≤ 1` and `|Lset| ≤ C_L * (2N)/(M1 * Q1)` yields `(log N)^4 / log N = (log N)^3`
+  -- alongside the power saving `(2N)^(-1/6 - η/2)`.
   have h2N_pos : (0 : ℝ) < 2 * (N : ℝ) := by
     have hN1 : (1 : ℝ) < N := by
       by_contra hle

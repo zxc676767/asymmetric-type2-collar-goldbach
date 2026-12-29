@@ -1000,16 +1000,16 @@ def bigOmega (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, n.factorization p
 /-- Multiplicative parity-isolation weight `(1 - (-1)^{Ω(n)}) / 2` (`Paper 4`, line 424). -/
 def oddOmegaIndicator (n : ℕ) : ℝ := (1 - (-1 : ℝ) ^ bigOmega n) / 2
 
-/-- Buchstab parity indistinguishability and `u_i < 3.5655 < 8` linear-sieve threshold incompatibility
+/-- Buchstab parity indistinguishability and `u_i < 3.5658 < 8` linear-sieve threshold incompatibility
     (`Paper 4`, Proof of Theorem 1.6(1), line 403):
     1. `oddOmegaIndicator` equals `1` when `Odd (bigOmega n)` (`n = p` or `n = p₁ p₂ p₃`) and `0`
        when `Even (bigOmega n)` (`n = p₁ p₂`), so linear sieve parity cannot separate primes (`Ω = 1`)
        from rough tri-primes (`Ω = 3`) without vanishing on semiprimes (`Ω = 2`);
     2. `d₁ * d₂ - (1 - d₁) * (1 - d₂) = d₁ + d₂ - 1`, so positive two-sided rough density margin
-       requires `d₁ + d₂ > 1` (`u_i = (1 - α_i) / η_* < 3.5655` at `α₁ = α₂`);
+       requires `d₁ + d₂ > 1` (`u_i = (1 - α_i) / η_* < 3.5658` at `α₁ = α₂`);
     3. For every `α ∈ [1/3, 1/2)` and `η > 0`, the linear lower-sieve positivity threshold
        `s = (1/2 - α) / η > 2` is equivalent to `u = (1 - α) / η > 2(1 - α) / (1/2 - α) ≥ 8`,
-       which is strictly incompatible with `u < 35658 / 10000` (including `3.5655`). -/
+       which is strictly incompatible with `u < 35658 / 10000`. -/
 theorem buchstab_parity_gap_incompatibility :
     (∀ n : ℕ,
       (Odd (bigOmega n) → oddOmegaIndicator n = 1) ∧
